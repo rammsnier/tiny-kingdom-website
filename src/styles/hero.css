@@ -112,6 +112,16 @@
   color: var(--navy);
 }
 
+/* Between phone and desktop the buttons need the dragon's place. */
+@media (min-width: 861px) and (max-width: 1300px) {
+  .hero-dragon-green {
+    left: 45%;
+    top: auto;
+    bottom: 5%;
+    width: 13vw;
+  }
+}
+
 @media (max-width: 860px) {
   .hero {
     align-items: start;
