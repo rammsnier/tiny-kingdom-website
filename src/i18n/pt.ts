@@ -35,7 +35,7 @@ export const pt: Texts = {
   about: {
     title: 'Um reino bem pequeno com problemas bem grandes',
     text: 'Tiny Kingdom: Elemental Siege é um encantador jogo de realidade mista e realidade virtual em que você defende um reino flutuante contra inimigos elementais. Empunhe um poderoso estilingue elemental, domine as forças da natureza e proteja sua ilha enquanto ela cresce.',
-    alt: 'O jovem herói estende a mão para um estilingue brilhante enquanto golems e dragões cercam o reino',
+    alt: 'O herói, Perla e os arqueiros do reino defendem as muralhas enquanto três dragões e um golem de pedra atacam',
     points: [
       ['Jogo em realidade mista', 'A ilha flutua no seu próprio quarto.'],
       ['Combate com estilingue elemental', 'Puxe, mire e solte com as próprias mãos.'],
@@ -67,21 +67,21 @@ export const pt: Texts = {
   enemies: {
     title: 'O cerco começou',
     text: 'Três tipos de problema querem o seu castelo. Nenhum deles bate à porta.',
-    alt: 'Um dragão vermelho e uma coluna de golems avançam para o castelo flutuante sob uma tempestade roxa',
+    alt: 'Três dragões, um golem gigante e dois minigolems lutam contra o herói e seus guardas na ponte do castelo',
     dragons: {
       name: 'Dragões',
       text: 'Eles circulam a ilha, mergulham sobre a vila e respondem aos seus tiros com os deles. Derrube-os, ou pare o que eles lançam ainda no ar.',
-      alt: 'Um dragão verde em voo, de asas largas e sorriso cheio de dentes',
+      alt: 'Um dragão vermelho em voo, de asas largas e fogo na boca',
     },
     golems: {
       name: 'Golems',
       text: 'Rochas que andam, com armadura grossa e pouca paciência. A terra é o elemento que a quebra.',
-      alt: 'Um grande golem de pedra avança com um punho erguido',
+      alt: 'Um enorme golem de pedra avança com os dois punhos prontos',
     },
     miniGolems: {
       name: 'Minigolems',
       text: 'Pequenos, teimosos e quase nunca sozinhos. Saem do chão e vão direto para as casas.',
-      alt: 'Um pequeno golem de pedra com musgo e os punhos juntos',
+      alt: 'Um golem menor de dentes afiados carrega uma pedra',
     },
   },
   features: {
@@ -96,7 +96,7 @@ export const pt: Texts = {
     combat: {
       name: 'Combate elemental',
       text: 'Os orbes são limitados. Escolha o certo, ou use dois elementos no mesmo inimigo e veja o que fazem juntos.',
-      alt: 'O herói mira um orbe de fogo em dois golems que avançam',
+      alt: 'O herói mira o estilingue em um golem que avança enquanto três dragões sopram gelo, fogo e chamas verdes',
     },
     growth: {
       name: 'Expansão do reino',

@@ -48,9 +48,9 @@ export function SlingshotRange({ element }: { element: ElementId }) {
     const icons = Object.fromEntries(elements.map((e) => [e.id, picture(`/images/elements/${e.id}.webp`)])) as Record<ElementId, HTMLImageElement>
     const dragon = (src: string, x: number, y: number, size: number, phase: number): Dragon => ({ img: picture(src), x, y, size, phase, lift: x === 620 ? -50 : 40, hurt: null })
     const dragons = [
-      dragon('/images/enemies/dragon-green-4.webp', 230, 150, 230, 0),
-      dragon('/images/enemies/dragon-ice-4.webp', 620, 120, 210, 2),
-      dragon('/images/enemies/dragon-red.webp', 970, 165, 270, 4),
+      dragon('/images/enemies/dragon-moss-right.webp', 230, 150, 230, 0),
+      dragon('/images/enemies/dragon-frost.webp', 620, 120, 210, 2),
+      dragon('/images/enemies/dragon-fire-breath.webp', 970, 165, 270, 4),
     ]
     let orbs: Orb[] = []
     let sparks: Spark[] = []

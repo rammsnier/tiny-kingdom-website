@@ -83,8 +83,8 @@
   position: absolute;
   max-width: none;
 }
-.hero-golem { right: 5%; bottom: calc(3% + 4.5vw); width: min(19vw, 270px); animation: stomp 5s ease-in-out infinite; }
-.hero-mini { right: calc(6% + min(19vw, 270px)); bottom: calc(4% + 4.5vw); width: min(8.5vw, 118px); animation: stomp 3.4s ease-in-out -1s infinite; }
+.hero-golem { right: 5%; bottom: calc(3% + 4.5vw); width: min(21vw, 300px); animation: stomp 5s ease-in-out infinite; }
+.hero-mini { right: calc(5.5% + min(21vw, 300px)); bottom: calc(4% + 4.5vw); width: min(11vw, 150px); animation: stomp 3.4s ease-in-out -1s infinite; }
 @keyframes stomp {
   50% { transform: translateY(-7px) rotate(1.2deg); }
 }
@@ -153,8 +153,8 @@
   .hero-dragon-red { right: 2%; top: -3%; width: min(35vw, 240px); }
   .hero-dragon-green { left: 26px; top: 4%; width: min(25vw, 170px); }
   .hero-front { inset: auto 0 auto; top: calc(74px + min(122vw, 760px)); height: 26vw; }
-  .hero-golem { right: 3%; bottom: 0; width: min(25vw, 180px); }
-  .hero-mini { right: auto; left: 7%; bottom: 0; width: min(12vw, 88px); }
+  .hero-golem { right: 3%; bottom: 0; width: min(28vw, 200px); }
+  .hero-mini { right: auto; left: 5%; bottom: 0; width: min(17vw, 124px); }
   .cloud-a { width: 50vw; left: 58%; top: 2%; }
   .cloud-b { width: 86vw; top: 12%; }
   .cloud-c { width: 96vw; top: 38%; }

@@ -7,11 +7,11 @@ export function About() {
       <div className="wrap about-grid">
         <figure className="about-art">
           <img
-            src="/images/art/quest.webp"
-            srcSet="/images/art/quest-sm.webp 840w, /images/art/quest.webp 1672w"
+            src="/images/art/battle-towers.webp"
+            srcSet="/images/art/battle-towers-sm.webp 900w, /images/art/battle-towers.webp 1920w"
             sizes="(max-width: 960px) 94vw, 56vw"
-            width="1672"
-            height="941"
+            width="1920"
+            height="1080"
             loading="lazy"
             alt={t.about.alt}
           />

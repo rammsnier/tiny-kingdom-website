@@ -37,6 +37,39 @@ const art = (name: string, title: LocalText, alt: LocalText): GalleryItem => ({
 
 export const gallery: GalleryItem[] = [
   art(
+    'battle-towers',
+    { en: 'Hold the walls', es: 'Defended las murallas', de: 'Haltet die Mauern', pt: 'Defendam as muralhas', pl: 'Utrzymać mury' },
+    {
+      en: 'The hero, Perla and the kingdom’s archers defend the walls while three dragons and a stone golem attack',
+      es: 'El héroe, Perla y los arqueros del reino defienden las murallas mientras atacan tres dragones y un golem de piedra',
+      de: 'Der Held, Perla und die Bogenschützen des Reichs verteidigen die Mauern gegen drei Drachen und einen Steingolem',
+      pt: 'O herói, Perla e os arqueiros do reino defendem as muralhas enquanto três dragões e um golem de pedra atacam',
+      pl: 'Bohater, Perla i łucznicy królestwa bronią murów przed trzema smokami i kamiennym golemem',
+    },
+  ),
+  art(
+    'battle-meadow',
+    { en: 'Ice, fire and stone', es: 'Hielo, fuego y piedra', de: 'Eis, Feuer und Stein', pt: 'Gelo, fogo e pedra', pl: 'Lód, ogień i kamień' },
+    {
+      en: 'The hero aims his slingshot at a charging golem while three dragons breathe ice, fire and green flame',
+      es: 'El héroe apunta con su tirachinas a un golem que carga mientras tres dragones lanzan hielo, fuego y llamas verdes',
+      de: 'Der Held zielt mit der Schleuder auf einen anstürmenden Golem, während drei Drachen Eis, Feuer und grüne Flammen speien',
+      pt: 'O herói mira o estilingue em um golem que avança enquanto três dragões sopram gelo, fogo e chamas verdes',
+      pl: 'Bohater celuje z procy w nacierającego golema, a trzy smoki zieją lodem, ogniem i zielonym płomieniem',
+    },
+  ),
+  art(
+    'hero-perla',
+    { en: 'The hero and Perla', es: 'El héroe y Perla', de: 'Der Held und Perla', pt: 'O herói e Perla', pl: 'Bohater i Perla' },
+    {
+      en: 'The hero and Perla, a small pink dragon, meet on a hill beside the kingdom',
+      es: 'El héroe y Perla, una pequeña dragona rosa, se encuentran en una colina junto al reino',
+      de: 'Der Held und Perla, ein kleines rosa Drachenmädchen, treffen sich auf einem Hügel beim Königreich',
+      pt: 'O herói e Perla, uma pequena dragoa rosa, se encontram em uma colina ao lado do reino',
+      pl: 'Bohater i Perla, mała różowa smoczyca, spotykają się na wzgórzu obok królestwa',
+    },
+  ),
+  art(
     'quest',
     { en: 'The ember slingshot', es: 'El tirachinas de ascuas', de: 'Die Glutschleuder', pt: 'O estilingue de brasas', pl: 'Płomienna proca' },
     {
@@ -45,6 +78,39 @@ export const gallery: GalleryItem[] = [
       de: 'Der junge Held greift nach einer leuchtenden Schleuder auf einem Steinsockel, während Golems und Drachen auf das Königreich zukommen',
       pt: 'O jovem herói estende a mão para um estilingue brilhante em um pedestal de pedra enquanto golems e dragões se aproximam do reino',
       pl: 'Młody bohater sięga po świecącą procę na kamiennym cokole, a do królestwa zbliżają się golemy i smoki',
+    },
+  ),
+  art(
+    'banners',
+    { en: 'The four elements', es: 'Los cuatro elementos', de: 'Die vier Elemente', pt: 'Os quatro elementos', pl: 'Cztery żywioły' },
+    {
+      en: 'Banners of fire, ice, electricity and earth hang above four glowing orbs',
+      es: 'Estandartes de fuego, hielo, electricidad y tierra cuelgan sobre cuatro orbes brillantes',
+      de: 'Banner für Feuer, Eis, Elektrizität und Erde hängen über vier leuchtenden Kugeln',
+      pt: 'Estandartes de fogo, gelo, eletricidade e terra pendem sobre quatro orbes brilhantes',
+      pl: 'Chorągwie ognia, lodu, elektryczności i ziemi wiszą nad czterema świecącymi kulami',
+    },
+  ),
+  art(
+    'island',
+    { en: 'The floating kingdom', es: 'El reino flotante', de: 'Das schwebende Königreich', pt: 'O reino flutuante', pl: 'Latające królestwo' },
+    {
+      en: 'A castle and a village on a floating island with waterfalls at sunset',
+      es: 'Un castillo y una aldea en una isla flotante con cascadas al atardecer',
+      de: 'Eine Burg und ein Dorf auf einer schwebenden Insel mit Wasserfällen bei Sonnenuntergang',
+      pt: 'Um castelo e uma vila em uma ilha flutuante com cachoeiras ao pôr do sol',
+      pl: 'Zamek i wioska na latającej wyspie z wodospadami o zachodzie słońca',
+    },
+  ),
+  art(
+    'battle-bridge',
+    { en: 'Battle on the bridge', es: 'Batalla en el puente', de: 'Schlacht auf der Brücke', pt: 'Batalha na ponte', pl: 'Bitwa na moście' },
+    {
+      en: 'Three dragons, a giant golem and two mini-golems fight the hero and his guards on the bridge to the castle',
+      es: 'Tres dragones, un golem gigante y dos minigolems luchan contra el héroe y sus guardias en el puente del castillo',
+      de: 'Drei Drachen, ein riesiger Golem und zwei Mini-Golems kämpfen auf der Burgbrücke gegen den Helden und seine Wachen',
+      pt: 'Três dragões, um golem gigante e dois minigolems lutam contra o herói e seus guardas na ponte do castelo',
+      pl: 'Trzy smoki, olbrzymi golem i dwa minigolemy walczą z bohaterem i jego strażą na moście do zamku',
     },
   ),
   art(
@@ -67,39 +133,6 @@ export const gallery: GalleryItem[] = [
       de: 'Ein roter Drache und eine Armee von Golems ziehen unter einem violetten Sturm zur Burg',
       pt: 'Um dragão vermelho e um exército de golems avançam para o castelo sob uma tempestade roxa',
       pl: 'Czerwony smok i armia golemów zmierzają do zamku pod fioletową burzą',
-    },
-  ),
-  art(
-    'banners',
-    { en: 'The four elements', es: 'Los cuatro elementos', de: 'Die vier Elemente', pt: 'Os quatro elementos', pl: 'Cztery żywioły' },
-    {
-      en: 'Banners of fire, ice, electricity and earth hang above four glowing orbs',
-      es: 'Estandartes de fuego, hielo, electricidad y tierra cuelgan sobre cuatro orbes brillantes',
-      de: 'Banner für Feuer, Eis, Elektrizität und Erde hängen über vier leuchtenden Kugeln',
-      pt: 'Estandartes de fogo, gelo, eletricidade e terra pendem sobre quatro orbes brilhantes',
-      pl: 'Chorągwie ognia, lodu, elektryczności i ziemi wiszą nad czterema świecącymi kulami',
-    },
-  ),
-  art(
-    'hero-perla',
-    { en: 'The hero and Perla', es: 'El héroe y Perla', de: 'Der Held und Perla', pt: 'O herói e Perla', pl: 'Bohater i Perla' },
-    {
-      en: 'The hero and Perla, a small pink dragon, meet on a hill beside the kingdom',
-      es: 'El héroe y Perla, una pequeña dragona rosa, se encuentran en una colina junto al reino',
-      de: 'Der Held und Perla, ein kleines rosa Drachenmädchen, treffen sich auf einem Hügel beim Königreich',
-      pt: 'O herói e Perla, uma pequena dragoa rosa, se encontram em uma colina ao lado do reino',
-      pl: 'Bohater i Perla, mała różowa smoczyca, spotykają się na wzgórzu obok królestwa',
-    },
-  ),
-  art(
-    'island',
-    { en: 'The floating kingdom', es: 'El reino flotante', de: 'Das schwebende Königreich', pt: 'O reino flutuante', pl: 'Latające królestwo' },
-    {
-      en: 'A castle and a village on a floating island with waterfalls at sunset',
-      es: 'Un castillo y una aldea en una isla flotante con cascadas al atardecer',
-      de: 'Eine Burg und ein Dorf auf einer schwebenden Insel mit Wasserfällen bei Sonnenuntergang',
-      pt: 'Um castelo e uma vila em uma ilha flutuante com cachoeiras ao pôr do sol',
-      pl: 'Zamek i wioska na latającej wyspie z wodospadami o zachodzie słońca',
     },
   ),
 
@@ -167,7 +200,5 @@ export const gallery: GalleryItem[] = [
     title: { en: 'Promotional video', es: 'Vídeo promocional', de: 'Werbevideo', pt: 'Vídeo promocional', pl: 'Film promocyjny' },
     note: 'animated',
   },
-  { kind: 'video' },
-  { kind: 'video' },
   { kind: 'video' },
 ]

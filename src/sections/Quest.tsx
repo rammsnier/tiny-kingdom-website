@@ -43,7 +43,7 @@ export function Quest() {
             <image href="/images/art/island-sm.webp" x="36" y="-30" width="490" height="490" clipPath="url(#visor-view)" preserveAspectRatio="xMidYMid slice" />
             <path fill="#fff" opacity=".2" clipPath="url(#visor-view)" d="M60 60h120L90 280H-20z" />
           </svg>
-          <img src="/images/enemies/dragon-red.webp" width="928" height="547" alt="" loading="lazy" />
+          <img src="/images/enemies/dragon-fire-breath.webp" width="1128" height="755" alt="" loading="lazy" />
         </div>
       </div>
     </section>

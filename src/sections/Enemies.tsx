@@ -3,9 +3,9 @@ import { Embers } from '../components/Embers'
 import { useTexts } from '../i18n'
 
 const enemies = [
-  { id: 'dragons', img: '/images/enemies/dragon-green-4.webp', size: [888, 645] },
-  { id: 'golems', img: '/images/enemies/golem-charging.webp', size: [928, 925] },
-  { id: 'miniGolems', img: '/images/enemies/mini-golem-moss.webp', size: [588, 750] },
+  { id: 'dragons', img: '/images/enemies/dragon-fire-breath.webp', size: [1128, 755] },
+  { id: 'golems', img: '/images/enemies/golem-giant.webp', size: [1028, 872] },
+  { id: 'miniGolems', img: '/images/enemies/mini-golem-boulder.webp', size: [788, 628] },
 ] as const
 
 export function Enemies() {
@@ -15,11 +15,11 @@ export function Enemies() {
       <CloudEdge color="var(--turquoise)" flip />
       <div className="enemies-scene">
         <img
-          src="/images/art/siege.webp"
-          srcSet="/images/art/siege-sm.webp 840w, /images/art/siege.webp 1520w"
+          src="/images/art/battle-bridge.webp"
+          srcSet="/images/art/battle-bridge-sm.webp 900w, /images/art/battle-bridge.webp 1920w"
           sizes="100vw"
-          width="1520"
-          height="846"
+          width="1920"
+          height="1080"
           loading="lazy"
           alt={t.enemies.alt}
         />

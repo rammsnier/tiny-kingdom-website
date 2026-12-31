@@ -42,7 +42,7 @@ export const en = {
   about: {
     title: 'A very small kingdom with very big problems',
     text: 'Tiny Kingdom: Elemental Siege is a charming mixed reality and virtual reality game where players defend a floating kingdom against elemental enemies. Wield a powerful elemental slingshot, master the forces of nature, and protect your growing island kingdom.',
-    alt: 'The young hero reaches for a glowing slingshot while golems and dragons gather around the kingdom',
+    alt: 'The hero, Perla and the kingdom’s archers defend the walls while three dragons and a stone golem attack',
     points: [
       ['Mixed Reality gameplay', 'The island floats in your own room.'],
       ['Elemental slingshot combat', 'Pull, aim and let go with your own hands.'],
@@ -74,21 +74,21 @@ export const en = {
   enemies: {
     title: 'The siege has begun',
     text: 'Three kinds of trouble want your castle. None of them knock.',
-    alt: 'A red dragon and a column of golems advance on the floating castle under a purple storm',
+    alt: 'Three dragons, a giant golem and two mini-golems fight the hero and his guards on the bridge to the castle',
     dragons: {
       name: 'Dragons',
       text: 'They circle the island, dive at the village and answer your shots with their own. Shoot them down, or stop what they throw while it is still in the air.',
-      alt: 'A green dragon in flight with wide wings and a toothy grin',
+      alt: 'A red dragon in flight with wide wings and fire in its mouth',
     },
     golems: {
       name: 'Golems',
       text: 'Walking boulders with thick armor and little patience. Earth is the element that breaks it open.',
-      alt: 'A large stone golem charging forward with one fist raised',
+      alt: 'A huge stone golem charging with both fists ready',
     },
     miniGolems: {
       name: 'Mini-golems',
       text: 'Small, stubborn and rarely alone. They climb out of the ground and head straight for the houses.',
-      alt: 'A small mossy stone golem with its fists pressed together',
+      alt: 'A smaller golem with jagged teeth carrying a boulder',
     },
   },
   features: {
@@ -103,7 +103,7 @@ export const en = {
     combat: {
       name: 'Elemental Combat',
       text: 'Orbs are limited. Pick the right one, or use two elements on the same enemy and see what they do together.',
-      alt: 'The hero aims a fire orb at two charging golems',
+      alt: 'The hero aims his slingshot at a charging golem while three dragons breathe ice, fire and green flame',
     },
     growth: {
       name: 'Kingdom Expansion',

@@ -34,7 +34,7 @@ export const pl: Texts = {
   about: {
     title: 'Bardzo małe królestwo i bardzo duże kłopoty',
     text: 'Tiny Kingdom: Elemental Siege to urocza gra w mieszanej i wirtualnej rzeczywistości, w której bronisz latającego królestwa przed wrogami władającymi żywiołami. Chwyć potężną procę żywiołów, zapanuj nad siłami natury i chroń swoją rosnącą wyspę.',
-    alt: 'Młody bohater sięga po świecącą procę, a wokół królestwa zbierają się golemy i smoki',
+    alt: 'Bohater, Perla i łucznicy królestwa bronią murów przed trzema smokami i kamiennym golemem',
     points: [
       ['Gra w rzeczywistości mieszanej', 'Wyspa unosi się w twoim pokoju.'],
       ['Walka procą żywiołów', 'Naciągnij, wyceluj i puść, własnymi rękami.'],
@@ -66,21 +66,21 @@ export const pl: Texts = {
   enemies: {
     title: 'Oblężenie się zaczęło',
     text: 'Trzy rodzaje kłopotów chcą twojego zamku. Żaden nie puka do drzwi.',
-    alt: 'Czerwony smok i kolumna golemów idą na latający zamek pod fioletową burzą',
+    alt: 'Trzy smoki, olbrzymi golem i dwa minigolemy walczą z bohaterem i jego strażą na moście do zamku',
     dragons: {
       name: 'Smoki',
       text: 'Krążą wokół wyspy, pikują na wioskę i odpowiadają na twoje strzały własnymi. Zestrzel je albo zatrzymaj ich pociski jeszcze w powietrzu.',
-      alt: 'Zielony smok w locie z szerokimi skrzydłami i zębatym uśmiechem',
+      alt: 'Czerwony smok w locie z szerokimi skrzydłami i ogniem w paszczy',
     },
     golems: {
       name: 'Golemy',
       text: 'Chodzące głazy w grubym pancerzu, bez krzty cierpliwości. Rozbija go żywioł ziemi.',
-      alt: 'Duży kamienny golem naciera z uniesioną pięścią',
+      alt: 'Olbrzymi kamienny golem naciera z zaciśniętymi pięściami',
     },
     miniGolems: {
       name: 'Minigolemy',
       text: 'Małe, uparte i rzadko same. Wychodzą spod ziemi i idą prosto na domy.',
-      alt: 'Mały omszały kamienny golem ze złączonymi pięściami',
+      alt: 'Mniejszy golem z ostrymi zębami niesie głaz',
     },
   },
   features: {
@@ -95,7 +95,7 @@ export const pl: Texts = {
     combat: {
       name: 'Walka żywiołów',
       text: 'Liczba kul jest ograniczona. Wybierz właściwą albo traf jednego wroga dwoma żywiołami i zobacz, co zrobią razem.',
-      alt: 'Bohater celuje ognistą kulą w dwa nacierające golemy',
+      alt: 'Bohater celuje z procy w nacierającego golema, a trzy smoki zieją lodem, ogniem i zielonym płomieniem',
     },
     growth: {
       name: 'Rozwój królestwa',

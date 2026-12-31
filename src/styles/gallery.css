@@ -35,7 +35,8 @@
   aspect-ratio: 16 / 9;
 }
 .shot-artwork:nth-child(1),
-.shot-artwork:nth-child(4) {
+.shot-artwork:nth-child(2),
+.shot-artwork:nth-child(7) {
   grid-area: span 2 / span 2;
 }
 .shot button {

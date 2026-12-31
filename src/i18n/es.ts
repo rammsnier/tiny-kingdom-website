@@ -34,7 +34,7 @@ export const es: Texts = {
   about: {
     title: 'Un reino muy pequeño con problemas muy grandes',
     text: 'Tiny Kingdom: Elemental Siege es un encantador juego de realidad mixta y realidad virtual en el que defiendes un reino flotante de enemigos elementales. Empuña un poderoso tirachinas elemental, domina las fuerzas de la naturaleza y protege tu isla mientras crece.',
-    alt: 'El joven héroe extiende la mano hacia un tirachinas brillante mientras golems y dragones rodean el reino',
+    alt: 'El héroe, Perla y los arqueros del reino defienden las murallas mientras atacan tres dragones y un golem de piedra',
     points: [
       ['Juego en realidad mixta', 'La isla flota en tu propia habitación.'],
       ['Combate con tirachinas elemental', 'Tensa, apunta y suelta con tus propias manos.'],
@@ -66,21 +66,21 @@ export const es: Texts = {
   enemies: {
     title: 'El asedio ha comenzado',
     text: 'Tres clases de problemas quieren tu castillo. Ninguna llama a la puerta.',
-    alt: 'Un dragón rojo y una columna de golems avanzan hacia el castillo flotante bajo una tormenta púrpura',
+    alt: 'Tres dragones, un golem gigante y dos minigolems luchan contra el héroe y sus guardias en el puente del castillo',
     dragons: {
       name: 'Dragones',
       text: 'Rodean la isla, se lanzan en picado sobre la aldea y responden a tus disparos con los suyos. Derríbalos, o detén lo que lanzan mientras aún está en el aire.',
-      alt: 'Un dragón verde en vuelo, de alas anchas y sonrisa llena de dientes',
+      alt: 'Un dragón rojo en vuelo, de alas anchas y fuego en la boca',
     },
     golems: {
       name: 'Golems',
       text: 'Rocas que caminan, con una armadura gruesa y poca paciencia. La tierra es el elemento que la rompe.',
-      alt: 'Un gran golem de piedra avanza con un puño en alto',
+      alt: 'Un enorme golem de piedra carga con los dos puños listos',
     },
     miniGolems: {
       name: 'Minigolems',
       text: 'Pequeños, tercos y casi nunca solos. Salen del suelo y van directos a las casas.',
-      alt: 'Un pequeño golem de piedra con musgo y los puños juntos',
+      alt: 'Un golem más pequeño de dientes afilados con una roca en la mano',
     },
   },
   features: {
@@ -95,7 +95,7 @@ export const es: Texts = {
     combat: {
       name: 'Combate elemental',
       text: 'Los orbes son limitados. Elige el adecuado, o usa dos elementos contra el mismo enemigo y mira qué hacen juntos.',
-      alt: 'El héroe apunta con un orbe de fuego a dos golems que cargan contra él',
+      alt: 'El héroe apunta con su tirachinas a un golem que carga mientras tres dragones lanzan hielo, fuego y llamas verdes',
     },
     growth: {
       name: 'Expansión del reino',

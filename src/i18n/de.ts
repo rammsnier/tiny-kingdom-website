@@ -34,7 +34,7 @@ export const de: Texts = {
   about: {
     title: 'Ein sehr kleines Reich mit sehr großen Problemen',
     text: 'Tiny Kingdom: Elemental Siege ist ein liebevolles Spiel in Mixed und Virtual Reality, in dem du ein schwebendes Königreich gegen Elementargegner verteidigst. Greif zur mächtigen Elementarschleuder, meistere die Kräfte der Natur und beschütze dein wachsendes Inselreich.',
-    alt: 'Der junge Held greift nach einer leuchtenden Schleuder, während sich Golems und Drachen um das Königreich sammeln',
+    alt: 'Der Held, Perla und die Bogenschützen des Reichs verteidigen die Mauern gegen drei Drachen und einen Steingolem',
     points: [
       ['Spielen in Mixed Reality', 'Die Insel schwebt in deinem eigenen Zimmer.'],
       ['Kampf mit der Elementarschleuder', 'Spannen, zielen und loslassen, mit deinen eigenen Händen.'],
@@ -66,21 +66,21 @@ export const de: Texts = {
   enemies: {
     title: 'Die Belagerung hat begonnen',
     text: 'Drei Arten von Ärger wollen deine Burg. Keine davon klopft an.',
-    alt: 'Ein roter Drache und eine Kolonne von Golems rücken unter einem violetten Sturm auf die schwebende Burg vor',
+    alt: 'Drei Drachen, ein riesiger Golem und zwei Mini-Golems kämpfen auf der Burgbrücke gegen den Helden und seine Wachen',
     dragons: {
       name: 'Drachen',
       text: 'Sie umkreisen die Insel, stürzen sich auf das Dorf und beantworten deine Schüsse mit eigenen. Hol sie vom Himmel oder stoppe ihre Geschosse noch in der Luft.',
-      alt: 'Ein grüner Drache im Flug mit weiten Flügeln und zahnigem Grinsen',
+      alt: 'Ein roter Drache im Flug mit weiten Flügeln und Feuer im Maul',
     },
     golems: {
       name: 'Golems',
       text: 'Wandelnde Felsbrocken mit dicker Rüstung und wenig Geduld. Erde ist das Element, das sie aufbricht.',
-      alt: 'Ein großer Steingolem stürmt mit erhobener Faust voran',
+      alt: 'Ein riesiger Steingolem stürmt mit geballten Fäusten voran',
     },
     miniGolems: {
       name: 'Mini-Golems',
       text: 'Klein, stur und selten allein. Sie klettern aus dem Boden und laufen direkt auf die Häuser zu.',
-      alt: 'Ein kleiner bemooster Steingolem mit zusammengepressten Fäusten',
+      alt: 'Ein kleinerer Golem mit gezackten Zähnen trägt einen Felsbrocken',
     },
   },
   features: {
@@ -95,7 +95,7 @@ export const de: Texts = {
     combat: {
       name: 'Elementarkampf',
       text: 'Kugeln sind begrenzt. Wähle die richtige, oder triff denselben Gegner mit zwei Elementen und sieh, was sie zusammen bewirken.',
-      alt: 'Der Held zielt mit einer Feuerkugel auf zwei anstürmende Golems',
+      alt: 'Der Held zielt mit der Schleuder auf einen anstürmenden Golem, während drei Drachen Eis, Feuer und grüne Flammen speien',
     },
     growth: {
       name: 'Das Reich wächst',

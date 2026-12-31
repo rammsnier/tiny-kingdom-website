@@ -24,7 +24,7 @@ export function Features() {
           </article>
 
           <article className="tile tile-combat">
-            <img src="/images/art/cavern-sm.webp" width="840" height="473" alt={f.combat.alt} loading="lazy" />
+            <img src="/images/art/battle-meadow-sm.webp" width="900" height="506" alt={f.combat.alt} loading="lazy" />
             <div className="tile-text">
               <h3>{f.combat.name}</h3>
               <p>{f.combat.text}</p>
