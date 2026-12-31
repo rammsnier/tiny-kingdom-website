@@ -52,7 +52,7 @@ export function Hero() {
         </div>
         <div className="layer" style={{ '--d': 2.2 } as React.CSSProperties}>
           <img className="hero-dragon hero-dragon-red" src="/images/enemies/dragon-red.webp" width="928" height="547" alt="" />
-          <img className="hero-dragon hero-dragon-green" src="/images/enemies/dragon-green.webp" width="888" height="642" alt="" />
+          <img className="hero-dragon hero-dragon-green" src="/images/enemies/dragon-green-4.webp" width="888" height="645" alt="" />
         </div>
       </div>
 

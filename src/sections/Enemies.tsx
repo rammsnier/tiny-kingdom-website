@@ -3,7 +3,7 @@ import { Embers } from '../components/Embers'
 import { useTexts } from '../i18n'
 
 const enemies = [
-  { id: 'dragons', img: '/images/enemies/dragon-green.webp', size: [888, 642] },
+  { id: 'dragons', img: '/images/enemies/dragon-green-4.webp', size: [888, 645] },
   { id: 'golems', img: '/images/enemies/golem-charging.webp', size: [928, 925] },
   { id: 'miniGolems', img: '/images/enemies/mini-golem-moss.webp', size: [588, 750] },
 ] as const

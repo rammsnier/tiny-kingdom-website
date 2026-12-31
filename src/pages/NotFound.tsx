@@ -4,7 +4,7 @@ export function NotFound() {
   const { t, home } = useTexts()
   return (
     <section className="page-top not-found">
-      <img src="/images/enemies/dragon-green.webp" width="888" height="642" alt="" />
+      <img src="/images/enemies/dragon-green-4.webp" width="888" height="645" alt="" />
       <h1>{t.notFound.title}</h1>
       <p>{t.notFound.text}</p>
       <a className="button button-gold" href={home}>
