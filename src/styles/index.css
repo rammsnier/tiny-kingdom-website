@@ -1,0 +1,8 @@
+@import '@fontsource/lilita-one/latin-400.css';
+@import '@fontsource-variable/rubik/wght.css';
+@import './base.css';
+@import './hero.css';
+@import './sections.css';
+@import './elements.css';
+@import './gallery.css';
+@import './footer.css';

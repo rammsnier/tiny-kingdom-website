@@ -1,0 +1,320 @@
+/* The page goes down through the world: evening sky, clouds, land, storm, dawn, and the sea at the bottom. */
+:root {
+  --navy: #14255c;
+  --navy-deep: #0c1a44;
+  --cloud: #f3f9ff;
+  --sky: #a9dbf6;
+  --turquoise: #bfeee6;
+  --grass: #cdeab2;
+  --peach: #ffd9b5;
+  --gold: #ffc53d;
+  --gold-dark: #b86f07;
+  --red: #bd2430;
+  --display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --body: 'Rubik Variable', system-ui, sans-serif;
+  --pad: clamp(20px, 5vw, 72px);
+  --gap: clamp(72px, 9vw, 132px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--cloud);
+  color: var(--navy);
+  font: 400 1.0625rem/1.6 var(--body);
+  overflow-x: clip;
+}
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: 0.002em;
+}
+h3 {
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.95rem);
+  line-height: 1.12;
+}
+p {
+  text-wrap: pretty;
+}
+small {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+main:focus {
+  outline: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.section-head {
+  max-width: 44rem;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.section-head p {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  max-width: 36em;
+}
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: 10px;
+  left: 10px;
+  padding: 10px 18px;
+  background: #fff;
+  border-radius: 10px;
+  translate: 0 -80px;
+}
+.skip-link:focus {
+  translate: 0 0;
+}
+
+/* Chunky buttons, like the wooden ones in the game's menus. */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+  align-items: center;
+}
+.button {
+  display: inline-block;
+  padding: 0.72em 1.35em 0.68em;
+  border-radius: 14px;
+  font: 400 1.2rem/1.15 var(--display);
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.55), 0 5px 0 var(--edge), 0 12px 22px rgb(12 26 68 / 0.28);
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+.button:hover {
+  translate: 0 -2px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.55), 0 7px 0 var(--edge), 0 16px 26px rgb(12 26 68 / 0.3);
+}
+.button:active {
+  translate: 0 4px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.4), 0 1px 0 var(--edge), 0 4px 8px rgb(12 26 68 / 0.3);
+}
+.button-gold {
+  --edge: var(--gold-dark);
+  background: linear-gradient(#ffdc6b, #ffb422);
+}
+.button-navy {
+  --edge: #0a1639;
+  background: linear-gradient(#35509f, #1d3478);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25), 0 5px 0 var(--edge), 0 12px 22px rgb(12 26 68 / 0.28);
+}
+.button-light {
+  --edge: #8fb4d6;
+  background: #fff;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  color: #fff;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.header.is-solid {
+  background: rgb(243 249 255 / 0.96);
+  color: var(--navy);
+  box-shadow: 0 2px 0 rgb(20 37 92 / 0.1);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 10px var(--pad);
+}
+.header-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 1.35rem/1 var(--display);
+  text-decoration: none;
+}
+.header-name img {
+  border-radius: 10px;
+}
+.header:not(.is-solid) .header-name span {
+  text-shadow: 0 2px 8px rgb(12 26 68 / 0.45);
+}
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.9vw, 28px);
+}
+.header nav a {
+  padding-block: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.header:not(.is-solid) nav a:not(.nav-store) {
+  text-shadow: 0 1px 6px rgb(12 26 68 / 0.6);
+}
+.header nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.header nav .nav-store {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--navy);
+}
+.menu-button {
+  display: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .menu-button {
+    display: block;
+  }
+  .header nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--pad) 24px;
+    background: var(--cloud);
+    box-shadow: 0 16px 24px rgb(12 26 68 / 0.18);
+  }
+  .header nav.is-open {
+    display: flex;
+  }
+  .header nav a {
+    padding: 13px 0;
+    font-size: 1.15rem;
+  }
+  .header nav .nav-store {
+    margin-top: 10px;
+    text-align: center;
+  }
+}
+
+.cloud-edge {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(44px, 7vw, 110px);
+  pointer-events: none;
+}
+.cloud-edge.is-flipped {
+  bottom: auto;
+  top: -1px;
+  scale: 1 -1;
+}
+
+.embers {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.embers i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff3b8;
+  box-shadow: 0 0 12px 4px rgb(255 190 70 / 0.65);
+  opacity: 0;
+  animation: ember 12s linear infinite;
+}
+@keyframes ember {
+  0% {
+    transform: translate(0, 40px);
+    opacity: 0;
+  }
+  20%,
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(46px, -190px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

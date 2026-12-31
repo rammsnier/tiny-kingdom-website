@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.prerender/
+*.tsbuildinfo
+.vite/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Never commit game builds or Unity files here
+*.apk
+*.aab
+*.keystore
+*.unitypackage
+Library/
+Temp/

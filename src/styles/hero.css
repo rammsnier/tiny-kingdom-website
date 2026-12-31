@@ -1,0 +1,153 @@
+.hero {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: max(660px, 100svh);
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  background: linear-gradient(#3f7fe0 0%, #7fb0f2 26%, #c3c3f0 48%, #ffd0b0 68%, #ffe3bd 82%, #f3f9ff 100%);
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--px) * var(--d) * -14px), calc(var(--py) * var(--d) * -9px));
+  transition: transform 0.5s ease-out;
+}
+.hero-sky,
+.hero-scene,
+.hero-front {
+  position: absolute;
+  inset: 0;
+}
+.hero-sun {
+  position: absolute;
+  top: 26%;
+  right: 3%;
+  width: 46vw;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #fff6d8 0 5%, rgb(255 226 150 / 0.85) 9%, rgb(255 206 140 / 0.4) 28%, transparent 66%);
+}
+.cloud {
+  position: absolute;
+  max-width: none;
+  animation: drift 38s ease-in-out infinite alternate;
+}
+.cloud-a { left: 34%; top: 6%; width: 24vw; opacity: 0.9; }
+.cloud-b { left: -8%; top: 20%; width: 46vw; opacity: 0.75; animation-duration: 52s; }
+.cloud-c { right: -12%; top: 34%; width: 52vw; opacity: 0.8; animation-direction: alternate-reverse; }
+.cloud-d { left: -14%; bottom: -4%; width: 72vw; animation-duration: 46s; }
+.cloud-e { right: -16%; bottom: -8%; width: 74vw; animation-duration: 58s; animation-direction: alternate-reverse; }
+@keyframes drift {
+  from { transform: translateX(-2.5vw); }
+  to { transform: translateX(2.5vw); }
+}
+
+.hero-island {
+  position: absolute;
+  right: 1.5vw;
+  top: 50%;
+  width: min(53vw, 88svh);
+  margin-top: calc(min(53vw, 88svh) * -0.43);
+  max-width: none;
+  animation: hover 9s ease-in-out infinite;
+}
+@keyframes hover {
+  50% { transform: translateY(-16px); }
+}
+.hero-dragon {
+  position: absolute;
+  max-width: none;
+  filter: drop-shadow(0 14px 14px rgb(12 26 68 / 0.25));
+}
+.hero-dragon-fire {
+  right: -1vw;
+  top: 12%;
+  width: min(25vw, 400px);
+  animation: fly 8s ease-in-out infinite;
+}
+.hero-dragon-green {
+  left: 45%;
+  top: 68%;
+  width: min(15vw, 230px);
+  animation: fly 10s ease-in-out -3s infinite;
+}
+@keyframes fly {
+  25% { transform: translate(-12px, -14px) rotate(-1.5deg); }
+  50% { transform: translate(-22px, 4px) rotate(0.5deg); }
+  75% { transform: translate(-8px, 14px) rotate(2deg); }
+}
+.hero-golem,
+.hero-mini {
+  position: absolute;
+  max-width: none;
+}
+.hero-golem { right: 5%; bottom: 3%; width: min(19vw, 270px); animation: stomp 5s ease-in-out infinite; }
+.hero-mini { right: calc(6% + min(19vw, 270px)); bottom: 5%; width: min(8.5vw, 120px); animation: stomp 3.4s ease-in-out -1s infinite; }
+@keyframes stomp {
+  50% { transform: translateY(-7px) rotate(1.2deg); }
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 84px var(--pad) 110px;
+}
+.hero-copy h1 {
+  width: min(44vw, 74svh, 620px);
+  margin-left: -1.4%;
+}
+.hero-copy h1 img {
+  width: 100%;
+  filter: drop-shadow(0 18px 24px rgb(12 26 68 / 0.35));
+}
+.hero-tagline {
+  margin: 14px 0 24px;
+  max-width: 12.5em;
+  font: 400 clamp(1.6rem, 1.1rem + 1.7vw, 2.4rem)/1.1 var(--display);
+  color: var(--navy);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    align-items: start;
+    min-height: 0;
+    background: linear-gradient(#3f7fe0 0%, #8bb8f3 22%, #c9c5ef 42%, #ffd0b0 60%, #f3f9ff 84%);
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 74px;
+    padding-bottom: 84px;
+    text-align: center;
+  }
+  .hero-copy h1 {
+    width: min(88vw, 470px);
+    margin: 0 0 min(94vw, 660px);
+  }
+  .hero-tagline {
+    margin-top: 0;
+  }
+  .hero-copy .buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 340px);
+  }
+  .hero-scene { top: calc(74px + min(61vw, 326px)); bottom: auto; height: min(90vw, 640px); }
+  .hero-island { right: 50%; top: 0; margin: 0; width: min(94vw, 640px); translate: 50% 0; }
+  .hero-dragon-fire { right: 0; top: -4%; width: min(36vw, 240px); }
+  .hero-dragon-green { left: 2%; top: 4%; width: min(25vw, 170px); }
+  .hero-front { inset: auto 0 auto; top: calc(74px + min(122vw, 760px)); height: 26vw; }
+  .hero-golem { right: 3%; bottom: 0; width: min(25vw, 180px); }
+  .hero-mini { right: auto; left: 7%; bottom: 0; width: min(12vw, 88px); }
+  .cloud-a { width: 50vw; left: 58%; top: 2%; }
+  .cloud-b { width: 86vw; top: 12%; }
+  .cloud-c { width: 96vw; top: 38%; }
+  .cloud-d { width: 120vw; bottom: -40%; }
+  .cloud-e { width: 120vw; bottom: -60%; }
+}
