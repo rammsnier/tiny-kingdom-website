@@ -68,7 +68,7 @@ export function Hero() {
 
       <div className="hero-copy">
         <h1>
-          <img src="/images/brand/logo.webp" width="1024" height="680" alt={site.game} fetchPriority="high" />
+          <img src="/images/brand/logo-2027.webp" width="1280" height="853" alt={site.game} fetchPriority="high" />
         </h1>
         <p className="hero-tagline">
           {t.hero.tagline[0]} <br />

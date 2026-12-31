@@ -81,7 +81,7 @@ export const gallery: GalleryItem[] = [
     },
   ),
   art(
-    'perla',
+    'hero-perla',
     { en: 'The hero and Perla', es: 'El héroe y Perla', de: 'Der Held und Perla', pt: 'O herói e Perla', pl: 'Bohater i Perla' },
     {
       en: 'The hero and Perla, a small pink dragon, meet on a hill beside the kingdom',

@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
-        <img className="footer-logo" src="/images/brand/logo-sm.webp" width="420" height="279" alt={site.game} loading="lazy" />
+        <img className="footer-logo" src="/images/brand/logo-2027-sm.webp" width="480" height="320" alt={site.game} loading="lazy" />
         <div>
           <p className="footer-title">{site.game}</p>
           <p>{fill(t.footer.text)}</p>

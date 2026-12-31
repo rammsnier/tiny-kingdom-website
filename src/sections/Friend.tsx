@@ -5,11 +5,11 @@ export function Friend() {
   return (
     <section className="friend" aria-labelledby="friend-title">
       <img
-        src="/images/art/perla.webp"
-        srcSet="/images/art/perla-sm.webp 840w, /images/art/perla.webp 1672w"
+        src="/images/art/hero-perla.webp"
+        srcSet="/images/art/hero-perla-sm.webp 840w, /images/art/hero-perla.webp 1920w"
         sizes="100vw"
-        width="1672"
-        height="930"
+        width="1920"
+        height="1067"
         loading="lazy"
         alt={t.friend.alt}
       />
