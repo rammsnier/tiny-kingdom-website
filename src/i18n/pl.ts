@@ -70,7 +70,7 @@ export const pl: Texts = {
     dragons: {
       name: 'Smoki',
       text: 'Krążą wokół wyspy, pikują na wioskę i odpowiadają na twoje strzały własnymi. Zestrzel je albo zatrzymaj ich pociski jeszcze w powietrzu.',
-      alt: 'Fioletowy smok z szerokimi skrzydłami i zębatym uśmiechem',
+      alt: 'Zielony smok w locie z szerokimi skrzydłami i zębatym uśmiechem',
     },
     golems: {
       name: 'Golemy',
@@ -80,7 +80,7 @@ export const pl: Texts = {
     miniGolems: {
       name: 'Minigolemy',
       text: 'Małe, uparte i rzadko same. Wychodzą spod ziemi i idą prosto na domy.',
-      alt: 'Mniejszy kamienny golem w marszu',
+      alt: 'Mały omszały kamienny golem ze złączonymi pięściami',
     },
   },
   features: {

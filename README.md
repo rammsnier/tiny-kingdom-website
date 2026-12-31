@@ -83,6 +83,7 @@ No Workers or Functions are needed. `privacy-policy.html` is served at `/privacy
 
 - `images/art`, `images/brand`: official artwork from the studio. `banners` was enlarged from a frame of the intro film.
 - `images/hero`, `images/enemies`, `images/levels`, `images/elements`: cut out of, or enlarged from, official artwork.
+- The red dragon and the mini-golem come from frames of the intro film, where they are whole. The ice dragon is the green one in other colors.
 - `images/ingame`: pictures from development builds. Replace them with captures from the headset.
 
 Lettering: Lilita One and Rubik, both under the SIL Open Font License.

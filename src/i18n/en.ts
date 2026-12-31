@@ -78,7 +78,7 @@ export const en = {
     dragons: {
       name: 'Dragons',
       text: 'They circle the island, dive at the village and answer your shots with their own. Shoot them down, or stop what they throw while it is still in the air.',
-      alt: 'A purple dragon with wide wings and a toothy grin',
+      alt: 'A green dragon in flight with wide wings and a toothy grin',
     },
     golems: {
       name: 'Golems',
@@ -88,7 +88,7 @@ export const en = {
     miniGolems: {
       name: 'Mini-golems',
       text: 'Small, stubborn and rarely alone. They climb out of the ground and head straight for the houses.',
-      alt: 'A smaller stone golem marching',
+      alt: 'A small mossy stone golem with its fists pressed together',
     },
   },
   features: {

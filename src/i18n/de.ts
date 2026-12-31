@@ -70,7 +70,7 @@ export const de: Texts = {
     dragons: {
       name: 'Drachen',
       text: 'Sie umkreisen die Insel, stürzen sich auf das Dorf und beantworten deine Schüsse mit eigenen. Hol sie vom Himmel oder stoppe ihre Geschosse noch in der Luft.',
-      alt: 'Ein lila Drache mit weiten Flügeln und zahnigem Grinsen',
+      alt: 'Ein grüner Drache im Flug mit weiten Flügeln und zahnigem Grinsen',
     },
     golems: {
       name: 'Golems',
@@ -80,7 +80,7 @@ export const de: Texts = {
     miniGolems: {
       name: 'Mini-Golems',
       text: 'Klein, stur und selten allein. Sie klettern aus dem Boden und laufen direkt auf die Häuser zu.',
-      alt: 'Ein kleinerer Steingolem auf dem Marsch',
+      alt: 'Ein kleiner bemooster Steingolem mit zusammengepressten Fäusten',
     },
   },
   features: {

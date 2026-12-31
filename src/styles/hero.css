@@ -61,10 +61,10 @@
   max-width: none;
   filter: drop-shadow(0 14px 14px rgb(12 26 68 / 0.25));
 }
-.hero-dragon-fire {
-  right: -1vw;
-  top: 12%;
-  width: min(25vw, 400px);
+.hero-dragon-red {
+  right: 1.5vw;
+  top: 11%;
+  width: min(24vw, 390px);
   animation: fly 8s ease-in-out infinite;
 }
 .hero-dragon-green {
@@ -83,8 +83,8 @@
   position: absolute;
   max-width: none;
 }
-.hero-golem { right: 5%; bottom: 3%; width: min(19vw, 270px); animation: stomp 5s ease-in-out infinite; }
-.hero-mini { right: calc(6% + min(19vw, 270px)); bottom: 5%; width: min(8.5vw, 120px); animation: stomp 3.4s ease-in-out -1s infinite; }
+.hero-golem { right: 5%; bottom: calc(3% + 4.5vw); width: min(19vw, 270px); animation: stomp 5s ease-in-out infinite; }
+.hero-mini { right: calc(6% + min(19vw, 270px)); bottom: calc(4% + 4.5vw); width: min(8.5vw, 118px); animation: stomp 3.4s ease-in-out -1s infinite; }
 @keyframes stomp {
   50% { transform: translateY(-7px) rotate(1.2deg); }
 }
@@ -150,8 +150,8 @@
   }
   .hero-scene { top: calc(74px + min(61vw, 326px)); bottom: auto; height: min(90vw, 640px); }
   .hero-island { right: 50%; top: 0; margin: 0; width: min(94vw, 640px); translate: 50% 0; }
-  .hero-dragon-fire { right: 0; top: -4%; width: min(36vw, 240px); }
-  .hero-dragon-green { left: 2%; top: 4%; width: min(25vw, 170px); }
+  .hero-dragon-red { right: 2%; top: -3%; width: min(35vw, 240px); }
+  .hero-dragon-green { left: 26px; top: 4%; width: min(25vw, 170px); }
   .hero-front { inset: auto 0 auto; top: calc(74px + min(122vw, 760px)); height: 26vw; }
   .hero-golem { right: 3%; bottom: 0; width: min(25vw, 180px); }
   .hero-mini { right: auto; left: 7%; bottom: 0; width: min(12vw, 88px); }

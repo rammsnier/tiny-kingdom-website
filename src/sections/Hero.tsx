@@ -51,16 +51,16 @@ export function Hero() {
           />
         </div>
         <div className="layer" style={{ '--d': 2.2 } as React.CSSProperties}>
-          <img className="hero-dragon hero-dragon-fire" src="/images/hero/dragon-fire.webp" width="640" height="348" alt="" />
-          <img className="hero-dragon hero-dragon-green" src="/images/hero/dragon-green.webp" width="560" height="396" alt="" />
+          <img className="hero-dragon hero-dragon-red" src="/images/enemies/dragon-red.webp" width="928" height="547" alt="" />
+          <img className="hero-dragon hero-dragon-green" src="/images/enemies/dragon-green.webp" width="888" height="642" alt="" />
         </div>
       </div>
 
       <div className="hero-front" aria-hidden="true">
         <div className="layer" style={{ '--d': 3 } as React.CSSProperties}>
           <img className="cloud cloud-d" src="/images/hero/cloud-6.webp" alt="" />
-          <img className="hero-golem" src="/images/enemies/golem.webp" width="900" height="897" alt="" />
-          <img className="hero-mini" src="/images/enemies/mini-golem.webp" width="560" height="672" alt="" />
+          <img className="hero-golem" src="/images/enemies/golem-charging.webp" width="928" height="925" alt="" />
+          <img className="hero-mini" src="/images/enemies/mini-golem-moss.webp" width="588" height="750" alt="" />
           <img className="cloud cloud-e" src="/images/hero/cloud-4.webp" alt="" />
         </div>
       </div>

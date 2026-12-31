@@ -66,7 +66,7 @@
 }
 .about-art img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 0 36px 36px 0;
   box-shadow: 0 30px 50px rgb(20 37 92 / 0.22);
@@ -119,9 +119,7 @@
 }
 .enemies-scene img {
   width: 100%;
-  height: clamp(340px, 62vw, 900px);
-  object-fit: cover;
-  object-position: 45% 40%;
+  height: auto;
   mask-image: linear-gradient(#000 62%, transparent);
 }
 .enemies .section-head {
@@ -220,6 +218,8 @@
   min-height: 220px;
   object-fit: cover;
 }
+/* Keeps both golems whole; the hero gives way. */
+.tile-combat > img { object-position: 92% 50%; }
 .tile-mr { grid-column: span 7; }
 .tile-combat { grid-column: span 5; background: var(--navy); color: #fff; box-shadow: 0 5px 0 #081233; }
 .tile-growth { grid-column: span 5; background: #dff2cd; box-shadow: 0 5px 0 #a9cf8b; }
@@ -397,8 +397,8 @@
 .visor img {
   position: absolute;
   width: 48%;
-  right: -6%;
-  top: -12%;
+  right: -2%;
+  top: -14%;
   animation: fly 9s ease-in-out infinite;
 }
 @media (max-width: 860px) {
