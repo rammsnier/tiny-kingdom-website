@@ -10,7 +10,7 @@
   align-items: center;
 }
 .footer-title {
-  font: 400 1.5rem/1.2 var(--display);
+  font: var(--display-weight) 1.5rem/1.2 var(--display);
   color: #fff;
   margin-bottom: 6px;
 }
@@ -26,8 +26,23 @@
 .footer nav span {
   font-size: 0.93rem;
 }
+.footer-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 30px;
+}
+.footer-languages a {
+  display: block;
+  padding-block: 8px;
+}
+.footer-languages [aria-current] {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
 .footer-legal {
-  margin-top: 36px;
+  margin-top: 18px;
   font-size: 0.88rem;
 }
 .footer :focus-visible {
@@ -52,7 +67,7 @@
 }
 .policy h1,
 .not-found h1 {
-  font: 400 clamp(2.4rem, 1.6rem + 3vw, 3.8rem)/1.05 var(--display);
+  font: var(--display-weight) clamp(2.4rem, 1.6rem + 3vw, 3.8rem)/1.05 var(--display);
 }
 .policy h2 {
   margin: 44px 0 12px;

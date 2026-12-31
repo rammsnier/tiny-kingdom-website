@@ -1,5 +1,8 @@
+import { useTexts } from '../i18n'
+
 /** An illustration of the mixed reality idea: the real island model above a drawn living room table. */
 export function RoomScene() {
+  const { t } = useTexts()
   return (
     <div className="room">
       <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -22,7 +25,7 @@ export function RoomScene() {
         <path fill="#83562f" d="M226 382h18l-6 44h-10zm330 0h18l-2 44h-10z" />
         <ellipse cx="400" cy="354" rx="150" ry="7" fill="#7c5230" opacity=".5" />
       </svg>
-      <img src="/images/ingame/island-early.webp" width="1100" height="529" alt="The game's village island floating above a living room table" loading="lazy" />
+      <img src="/images/ingame/island-early.webp" width="1100" height="529" alt={t.features.mr.alt} loading="lazy" />
     </div>
   )
 }

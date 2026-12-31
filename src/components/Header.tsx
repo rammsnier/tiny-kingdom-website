@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react'
 import { site } from '../data/site'
+import { useTexts } from '../i18n'
+import { LanguageSelect } from './LanguageSelect'
 
-const links = [
-  ['The game', 'about'],
-  ['Elements', 'elements'],
-  ['Enemies', 'enemies'],
-  ['Features', 'features'],
-  ['Gallery', 'gallery'],
-  ['Contact', 'contact'],
-]
+const links = ['about', 'elements', 'enemies', 'features', 'gallery', 'contact'] as const
 
 export function Header({ solid }: { solid: boolean }) {
+  const { t, home } = useTexts()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -31,22 +27,23 @@ export function Header({ solid }: { solid: boolean }) {
   return (
     <header className={`header${solid || scrolled || open ? ' is-solid' : ''}`}>
       <div className="header-inner">
-        <a className="header-name" href="/">
+        <a className="header-name" href={home}>
           <img src="/favicon.png" width="40" height="40" alt="" />
           <span>Tiny Kingdom</span>
         </a>
         <button className="menu-button" type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
-          {open ? 'Close' : 'Menu'}
+          {open ? t.nav.close : t.nav.menu}
         </button>
-        <nav id="site-nav" className={open ? 'is-open' : ''} aria-label="Main">
-          {links.map(([label, id]) => (
-            <a key={id} href={`/#${id}`} onClick={() => setOpen(false)}>
-              {label}
+        <nav id="site-nav" className={open ? 'is-open' : ''} aria-label={t.nav.label}>
+          {links.map((id) => (
+            <a key={id} href={`${home}#${id}`} onClick={() => setOpen(false)}>
+              {t.nav[id]}
             </a>
           ))}
-          <a className="nav-store" href={site.storeUrl || '/#quest'} onClick={() => setOpen(false)}>
-            {site.storeUrl ? 'Get the game' : 'Coming soon'}
+          <a className="nav-store" href={site.storeUrl || `${home}#quest`} onClick={() => setOpen(false)}>
+            {site.storeUrl ? t.nav.get : t.nav.soon}
           </a>
+          <LanguageSelect />
         </nav>
       </div>
     </header>

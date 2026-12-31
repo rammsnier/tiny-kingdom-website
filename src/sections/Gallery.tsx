@@ -1,15 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { gallery, galleryKinds, type GalleryItem, type GalleryKind } from '../data/gallery'
-
-const needs: Record<GalleryKind, string> = {
-  artwork: 'Artwork to be added',
-  gameplay: 'Gameplay capture to be added',
-  'mixed-reality': 'Mixed reality capture to be added',
-  'virtual-reality': 'Virtual reality capture to be added',
-  video: 'Video to be added',
-}
+import { useTexts } from '../i18n'
 
 export function Gallery() {
+  const { t, local } = useTexts()
+  const words = t.gallery
   const [kind, setKind] = useState<GalleryKind | 'all'>('all')
   const [open, setOpen] = useState<GalleryItem | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -29,13 +24,13 @@ export function Gallery() {
     <section className="gallery" id="gallery" aria-labelledby="gallery-title">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="gallery-title">Gallery</h2>
-          <p>Artwork and first images from development. Captures from the headset will take the marked places.</p>
+          <h2 id="gallery-title">{words.title}</h2>
+          <p>{words.text}</p>
         </div>
-        <div className="filters" role="group" aria-label="Show in the gallery">
-          {[{ id: 'all' as const, label: 'Everything' }, ...galleryKinds].map((k) => (
-            <button key={k.id} type="button" aria-pressed={kind === k.id} onClick={() => setKind(k.id)}>
-              {k.label}
+        <div className="filters" role="group" aria-label={words.filter}>
+          {(['all', ...galleryKinds] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
+              {k === 'all' ? words.all : words.kinds[k]}
             </button>
           ))}
         </div>
@@ -43,18 +38,18 @@ export function Gallery() {
           {shown.map((g) => (
             <li key={gallery.indexOf(g)} className={`shot shot-${g.kind}`}>
               {g.src ? (
-                <button type="button" onClick={() => setOpen(g)} aria-label={`Open ${g.title}`}>
-                  <img src={g.kind === 'video' ? g.poster : (g.thumb ?? g.src)} alt={g.alt ?? g.title} loading="lazy" />
+                <button type="button" onClick={() => setOpen(g)} aria-label={`${words.open} ${local(g.title ?? '')}`}>
+                  <img src={g.kind === 'video' ? g.poster : (g.thumb ?? g.src)} alt={local(g.alt ?? g.title ?? '')} loading="lazy" />
                   {g.kind === 'video' && <span className="shot-play" aria-hidden="true" />}
                   <span className="shot-caption">
-                    <b>{g.title}</b>
-                    {g.note}
+                    <b>{local(g.title ?? '')}</b>
+                    {g.note && words.notes[g.note]}
                   </span>
                 </button>
               ) : (
                 <div className="shot-empty">
-                  <b>Placeholder</b>
-                  {needs[g.kind]}
+                  <b>{words.placeholder}</b>
+                  {words.needs[g.kind]}
                 </div>
               )}
             </li>
@@ -65,7 +60,7 @@ export function Gallery() {
       <dialog
         ref={dialog}
         className="lightbox"
-        aria-label={open?.title}
+        aria-label={local(open?.title ?? '')}
         onClose={() => setOpen(null)}
         onClick={(e) => e.target === dialog.current && dialog.current.close()}
         onKeyDown={(e) => {
@@ -79,25 +74,25 @@ export function Gallery() {
             {open.kind === 'video' ? (
               <video key={open.src} src={open.src} poster={open.poster} controls autoPlay playsInline />
             ) : (
-              <img src={open.src} alt={open.alt ?? open.title} />
+              <img src={open.src} alt={local(open.alt ?? open.title ?? '')} />
             )}
             <figcaption>
               <span>
-                <b>{open.title}</b> {open.note}
+                <b>{local(open.title ?? '')}</b> {open.note && words.notes[open.note]}
               </span>
               <span className="lightbox-buttons">
                 {real.length > 1 && (
                   <>
                     <button type="button" onClick={() => move(-1)}>
-                      Previous
+                      {words.previous}
                     </button>
                     <button type="button" onClick={() => move(1)}>
-                      Next
+                      {words.next}
                     </button>
                   </>
                 )}
                 <button type="button" onClick={() => dialog.current?.close()}>
-                  Close
+                  {words.close}
                 </button>
               </span>
             </figcaption>

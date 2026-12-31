@@ -1,28 +1,28 @@
 import { site } from '../data/site'
+import { useTexts } from '../i18n'
 
 export function Quest() {
+  const { t } = useTexts()
   return (
     <section className="quest" id="quest" aria-labelledby="quest-title">
       <div className="wrap quest-grid">
         <div>
-          <h2 id="quest-title">Designed for Meta Quest</h2>
-          <p>
-            Built for color passthrough and two Touch controllers. One hand holds the slingshot, the other pulls the band.
-          </p>
+          <h2 id="quest-title">{t.quest.title}</h2>
+          <p>{t.quest.text}</p>
           <ul className="devices">
             <li>Meta Quest 3</li>
             <li>Meta Quest 3S</li>
           </ul>
           <div className="buttons">
             <a className="button button-gold" href={site.followUrl || '#contact'}>
-              Follow the Development
+              {t.quest.follow}
             </a>
             {site.storeUrl ? (
               <a className="button button-light" href={site.storeUrl}>
-                View in the Meta Horizon Store
+                {t.quest.store}
               </a>
             ) : (
-              <span className="store-soon">Not released yet. The Meta Horizon Store page will be linked here.</span>
+              <span className="store-soon">{t.quest.soon}</span>
             )}
           </div>
         </div>

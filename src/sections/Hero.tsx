@@ -2,8 +2,10 @@ import { useEffect, useRef } from 'react'
 import { CloudEdge } from '../components/CloudEdge'
 import { Embers } from '../components/Embers'
 import { site } from '../data/site'
+import { useTexts } from '../i18n'
 
 export function Hero() {
+  const { t } = useTexts()
   const ref = useRef<HTMLElement>(null)
 
   // Layers at different depths follow the pointer a little, like leaning toward a diorama.
@@ -68,13 +70,16 @@ export function Hero() {
         <h1>
           <img src="/images/brand/logo.webp" width="1024" height="680" alt={site.game} fetchPriority="high" />
         </h1>
-        <p className="hero-tagline">{site.tagline}</p>
+        <p className="hero-tagline">
+          {t.hero.tagline[0]} <br />
+          {t.hero.tagline[1]}
+        </p>
         <div className="buttons">
           <a className="button button-gold" href="#about">
-            Discover the Game
+            {t.hero.discover}
           </a>
           <a className="button button-navy" href={site.storeUrl || '#quest'}>
-            {site.storeUrl ? 'Get it on Meta Quest' : 'Coming Soon to Meta Quest'}
+            {site.storeUrl ? t.hero.get : t.hero.soon}
           </a>
         </div>
       </div>

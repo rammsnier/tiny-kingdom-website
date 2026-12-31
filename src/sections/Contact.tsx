@@ -1,20 +1,23 @@
 import { site } from '../data/site'
+import { useTexts } from '../i18n'
 
 export function Contact() {
+  const { t, fill } = useTexts()
+  const c = t.contact
   const social = site.social.filter((s) => s.url)
   const rows: { name: string; text: string; links: { label: string; url: string }[]; missing: string }[] = [
-    { name: 'Email', text: 'Questions, press and support.', links: site.email ? [{ label: site.email, url: `mailto:${site.email}` }] : [], missing: 'Address to be announced' },
-    { name: 'Discord', text: 'Talk to us and to other players.', links: site.discordUrl ? [{ label: 'Join the server', url: site.discordUrl }] : [], missing: 'Server to be announced' },
-    { name: 'Social media', text: 'News and short clips.', links: social.map((s) => ({ label: s.name, url: s.url })), missing: 'Channels to be announced' },
-    { name: 'Meta Horizon Store', text: 'Where the game will be.', links: site.storeUrl ? [{ label: 'Open the store page', url: site.storeUrl }] : [], missing: 'Page to be announced' },
+    { ...c.email, links: site.email ? [{ label: site.email, url: `mailto:${site.email}` }] : [] },
+    { ...c.discord, links: site.discordUrl ? [{ label: c.discord.link, url: site.discordUrl }] : [] },
+    { ...c.social, links: social.map((s) => ({ label: s.name, url: s.url })) },
+    { ...c.store, links: site.storeUrl ? [{ label: c.store.link, url: site.storeUrl }] : [] },
   ]
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
         <div className="contact-intro">
-          <h2 id="contact-title">Send word to the castle</h2>
-          <p>{site.studio} is the studio behind Tiny Kingdom.</p>
-          <img src="/images/art/studio-sm.webp" width="840" height="473" alt={`${site.studio} Game Studio logo on a tropical island`} loading="lazy" />
+          <h2 id="contact-title">{c.title}</h2>
+          <p>{fill(c.text)}</p>
+          <img src="/images/art/studio-sm.webp" width="840" height="473" alt={c.logoAlt} loading="lazy" />
         </div>
         <dl className="contact-list">
           {rows.map((r) => (

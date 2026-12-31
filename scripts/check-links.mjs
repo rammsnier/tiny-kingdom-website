@@ -1,7 +1,7 @@
 // Checks every internal link, anchor, image and video in the built site. Run after `npm run build`.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 
-const pages = readdirSync('dist').filter((f) => f.endsWith('.html'))
+const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'))
 const text = Object.fromEntries(pages.map((p) => [p, readFileSync(`dist/${p}`, 'utf8')]))
 const has = (page, id) => text[page].includes(`id="${id}"`)
 let bad = 0

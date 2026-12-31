@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { elements, type ElementId } from '../data/elements'
+import { useTexts } from '../i18n'
 
 /** The canvas is drawn in these units and scaled to its size on the page. */
 const W = 1200
@@ -22,12 +23,6 @@ interface Spark { x: number; y: number; vx: number; vy: number; left: number; co
 interface Bolt { from: Dragon; to: Dragon; left: number }
 
 const glow = Object.fromEntries(elements.map((e) => [e.id, e.glow])) as Record<ElementId, string>
-const said: Record<ElementId, string> = {
-  fire: 'Hit! It keeps burning.',
-  ice: 'Hit! Frozen for a moment.',
-  electricity: 'Hit! Lightning jumps to the others.',
-  earth: 'Hit! The armor breaks.',
-}
 
 function picture(src: string) {
   const img = new Image()
@@ -37,11 +32,12 @@ function picture(src: string) {
 
 /** A small toy that shows how the slingshot feels. It is part of the website, not footage of the game. */
 export function SlingshotRange({ element }: { element: ElementId }) {
+  const { t: texts } = useTexts()
   const canvas = useRef<HTMLCanvasElement>(null)
   const chosen = useRef(element)
   chosen.current = element
   const controls = useRef({ grab: (_x: number, _y: number) => {}, drag: (_x: number, _y: number) => {}, release: () => {}, nudge: (_x: number, _y: number) => {} })
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState<ElementId | null>(null)
 
   useEffect(() => {
     const el = canvas.current
@@ -106,7 +102,7 @@ export function SlingshotRange({ element }: { element: ElementId }) {
         held = false
         if (Math.hypot(pull.x, pull.y) > 22) {
           orbs.push({ x: REST.x + pull.x, y: REST.y + pull.y, ...speed(), id: chosen.current })
-          setMessage('')
+          setMessage(null)
         }
         back = 0.25
       },
@@ -146,7 +142,7 @@ export function SlingshotRange({ element }: { element: ElementId }) {
                 bolts.push({ from: hit, to: other, left: 0.6 })
                 hurt(other, o.id)
               }
-          setMessage(said[o.id])
+          setMessage(o.id)
           o.y = 9999
         }
       }
@@ -316,7 +312,7 @@ export function SlingshotRange({ element }: { element: ElementId }) {
       <button
         type="button"
         className="range-grip"
-        aria-label="Slingshot. Aim with the arrow keys and shoot with the space bar."
+        aria-label={texts.elements.grip}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={() => controls.current.release()}
@@ -324,7 +320,7 @@ export function SlingshotRange({ element }: { element: ElementId }) {
         onKeyDown={onKey}
       />
       <p className="range-hint" role="status">
-        {message || 'Pull back, aim and let go.'}
+        {message ? texts.elements.hits[message] : texts.elements.hint}
       </p>
     </div>
   )

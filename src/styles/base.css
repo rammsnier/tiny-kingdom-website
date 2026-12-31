@@ -11,9 +11,16 @@
   --gold-dark: #b86f07;
   --red: #bd2430;
   --display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --display-weight: 400;
   --body: 'Rubik Variable', system-ui, sans-serif;
   --pad: clamp(20px, 5vw, 72px);
   --gap: clamp(72px, 9vw, 132px);
+}
+
+/* Lilita One has no Polish letters with accents, so Polish titles use the boldest Rubik. */
+:lang(pl) {
+  --display: 'Rubik Variable', system-ui, sans-serif;
+  --display-weight: 800;
 }
 
 *,
@@ -60,7 +67,7 @@ ul {
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   text-wrap: balance;
 }
 h2 {
@@ -110,6 +117,33 @@ main:focus {
   font-size: 1.15rem;
   max-width: 36em;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.language {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.language select {
+  field-sizing: content;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: 600 1rem var(--body);
+  cursor: pointer;
+}
+.language option {
+  background: #fff;
+  color: var(--navy);
+}
 .skip-link {
   position: fixed;
   z-index: 60;
@@ -135,7 +169,7 @@ main:focus {
   display: inline-block;
   padding: 0.72em 1.35em 0.68em;
   border-radius: 14px;
-  font: 400 1.2rem/1.15 var(--display);
+  font: var(--display-weight) 1.2rem/1.15 var(--display);
   letter-spacing: 0.015em;
   text-align: center;
   text-decoration: none;
@@ -189,8 +223,9 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 400 1.35rem/1 var(--display);
+  font: var(--display-weight) 1.35rem/1 var(--display);
   text-decoration: none;
+  white-space: nowrap;
 }
 .header-name img {
   border-radius: 10px;
@@ -207,6 +242,7 @@ main:focus {
   padding-block: 8px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 .header:not(.is-solid) nav a:not(.nav-store) {
   text-shadow: 0 1px 6px rgb(12 26 68 / 0.6);
@@ -232,7 +268,7 @@ main:focus {
   color: var(--navy);
   font-weight: 600;
 }
-@media (max-width: 900px) {
+@media (max-width: 1240px) {
   .menu-button {
     display: block;
   }
@@ -253,6 +289,13 @@ main:focus {
   .header nav a {
     padding: 13px 0;
     font-size: 1.15rem;
+  }
+  .language {
+    margin-top: 14px;
+  }
+  .language select {
+    min-height: 44px;
+    font-size: 1.1rem;
   }
   .header nav .nav-store {
     margin-top: 10px;

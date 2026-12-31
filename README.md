@@ -29,16 +29,26 @@ Everything that is still open is in [`src/data/site.ts`](src/data/site.ts). An e
 
 The site's address is a build setting, `VITE_SITE_URL`. See [`.env.example`](.env.example).
 
+## Languages
+
+The site is in the languages of the game: English at `/`, and `/es`, `/de`, `/pt` and `/pl`, with the privacy policy at `/es/privacy-policy` and so on.
+
+- A new visitor to an English address is sent to the language of their browser. Other languages stay in English.
+- A language chosen in the menu or the footer is remembered in that browser. An address with a language in it is never changed.
+- The texts are in [`src/i18n`](src/i18n), one file for each language. `en.ts` is the original. If a text is missing in another file, the build stops and says which.
+- To add a language, copy `en.ts`, add it to `languages` and `texts` in `src/i18n/index.tsx`, and to the list in the short script at the top of the three HTML files.
+- Lilita One has no Polish letters with accents, so Polish titles use Rubik.
+
 ## Add pictures and videos to the gallery
 
 1. Put the file in `public/images/gallery/` or `public/videos/`. WebP at 1600 to 2560 pixels wide is a good size for pictures.
 2. In [`src/data/gallery.ts`](src/data/gallery.ts), add a `src` to a placeholder or add a new entry.
 
 ```ts
-{ kind: 'mixed-reality', title: 'The island on a coffee table', src: '/images/gallery/mr-01.webp', alt: 'What can be seen in the picture' }
+{ kind: 'mixed-reality', src: '/images/gallery/mr-01.webp', title: { en: 'On a coffee table', es: 'Sobre una mesa' }, alt: 'What can be seen in the picture' }
 ```
 
-`kind` is `artwork`, `gameplay`, `mixed-reality`, `virtual-reality` or `video`. Cloudflare Pages accepts files up to 25 MB, so longer videos belong on a video service.
+`title` and `alt` can be one text, or one for each language. A missing language shows the English one. `kind` is `artwork`, `gameplay`, `mixed-reality`, `virtual-reality` or `video`. Cloudflare Pages accepts files up to 25 MB, so longer videos belong on a video service.
 
 ## Structure
 
@@ -48,7 +58,8 @@ public/                                     Images, videos, icons, response head
 scripts/                                    Prerendering and the link check
 src/
   components/                               Header, footer, slingshot toy, small parts
-  data/                                     Texts and links that change: site, gallery, elements
+  data/                                     Links and content that change: site, gallery, elements
+  i18n/                                     The texts in every language
   pages/                                    Home, privacy policy, page not found
   sections/                                 The parts of the home page, from top to bottom
   styles/                                   CSS for each area; colors and fonts are at the top of base.css
@@ -64,7 +75,7 @@ React, Vite, TypeScript and plain CSS. The build writes the full text of every p
 | Framework preset | None |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Variable `VITE_SITE_URL` | The public address, such as `https://example.com`, without a slash at the end |
+| Variable `VITE_SITE_URL` | Only with an own domain: the address, such as `https://example.com`, without a slash at the end |
 
 No Workers or Functions are needed. `privacy-policy.html` is served at `/privacy-policy`.
 

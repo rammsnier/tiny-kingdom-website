@@ -3,10 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script id="choose-language">
+      // Sends a new visitor to their own language. A language chosen by hand comes first, and nothing is sent anywhere.
+      ;(function () {
+        var own = ['es', 'de', 'pt', 'pl']
+        var saved
+        try {
+          saved = localStorage.getItem('tk-lang')
+        } catch (e) {}
+        if (!saved && document.referrer.indexOf(location.origin + '/') === 0) return
+        var wanted = saved ? [saved] : navigator.languages || [navigator.language || 'en']
+        for (var i = 0; i < wanted.length; i++) {
+          var lang = wanted[i].slice(0, 2).toLowerCase()
+          if (lang === 'en') return
+          if (own.indexOf(lang) >= 0) {
+            var path = location.pathname === '/' ? '' : location.pathname
+            location.replace('/' + lang + path + location.search + location.hash)
+            return
+          }
+        }
+      })()
+    </script>
     <title>Page not found | Tiny Kingdom: Elemental Siege</title>
     <meta name="description" content="This page does not exist." />
     <meta name="theme-color" content="#6fb7ee" />
     <!--canonical-->
+    <meta property="og:locale" content="en" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tiny Kingdom: Elemental Siege" />
     <meta property="og:title" content="Page not found | Tiny Kingdom: Elemental Siege" />

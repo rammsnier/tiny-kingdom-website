@@ -1,11 +1,11 @@
 /**
  * Everything that is still to be decided is here. Leave a value empty and the site says that it is coming;
- * fill it in and the buttons and links appear by themselves.
+ * fill it in and the buttons and links appear by themselves, in every language.
+ * The texts of the site are in src/i18n.
  */
 export const site = {
   game: 'Tiny Kingdom: Elemental Siege',
   studio: 'BoraBayVR',
-  tagline: 'Defend your kingdom. Master the elements.',
 
   /** Address of the game in the Meta Horizon Store, once Meta has published the page. */
   storeUrl: '',

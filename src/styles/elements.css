@@ -13,7 +13,7 @@
 }
 .banners {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 2.4vw, 34px);
 }
 .banner {
@@ -62,7 +62,10 @@
   transition: box-shadow 0.3s;
 }
 .banner-name {
-  font: 400 clamp(1.5rem, 1rem + 1.3vw, 2.1rem)/1.1 var(--display);
+  font: var(--display-weight) clamp(1.5rem, 1rem + 1.3vw, 2.1rem)/1.1 var(--display);
+}
+:lang(pl) .banner-name {
+  font-size: clamp(1.12rem, 0.7rem + 1.1vw, 1.7rem);
 }
 .banner-text {
   margin-top: 8px;
@@ -193,7 +196,7 @@
     font-size: 0.95rem;
   }
   .banners {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 14px;
   }
   .banner-cloth {

@@ -35,7 +35,7 @@
   border-radius: 14px;
   background: linear-gradient(#35509f, #1d3478);
   color: #fff;
-  font: 400 1.2rem/1 var(--display);
+  font: var(--display-weight) 1.2rem/1 var(--display);
   white-space: nowrap;
   cursor: pointer;
   box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25), 0 5px 0 #0a1639;
@@ -88,7 +88,7 @@
 }
 .about-points strong {
   display: block;
-  font: 400 1.3rem/1.2 var(--display);
+  font: var(--display-weight) 1.3rem/1.2 var(--display);
 }
 @media (max-width: 960px) {
   .about-grid {
@@ -379,7 +379,7 @@
   padding: 10px 20px;
   border-radius: 12px;
   background: #fff;
-  font: 400 1.35rem/1.2 var(--display);
+  font: var(--display-weight) 1.35rem/1.2 var(--display);
 }
 .store-soon {
   flex: 1 1 15em;
@@ -446,7 +446,7 @@
   border-top: 2px solid #dcebf5;
 }
 .contact-list dt {
-  font: 400 1.4rem/1.2 var(--display);
+  font: var(--display-weight) 1.4rem/1.2 var(--display);
 }
 .contact-list dd {
   display: flex;

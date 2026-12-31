@@ -1,31 +1,15 @@
 import { CloudEdge } from '../components/CloudEdge'
 import { Embers } from '../components/Embers'
+import { useTexts } from '../i18n'
 
 const enemies = [
-  {
-    name: 'Dragons',
-    img: '/images/enemies/dragon-purple.webp',
-    size: [720, 541],
-    alt: 'A purple dragon with wide wings and a toothy grin',
-    text: 'They circle the island, dive at the village and answer your shots with their own. Shoot them down, or stop what they throw while it is still in the air.',
-  },
-  {
-    name: 'Golems',
-    img: '/images/enemies/golem.webp',
-    size: [900, 897],
-    alt: 'A large stone golem charging forward with one fist raised',
-    text: 'Walking boulders with thick armor and little patience. Earth is the element that breaks it open.',
-  },
-  {
-    name: 'Mini-golems',
-    img: '/images/enemies/mini-golem.webp',
-    size: [560, 672],
-    alt: 'A smaller stone golem marching',
-    text: 'Small, stubborn and rarely alone. They climb out of the ground and head straight for the houses.',
-  },
-]
+  { id: 'dragons', img: '/images/enemies/dragon-purple.webp', size: [720, 541] },
+  { id: 'golems', img: '/images/enemies/golem.webp', size: [900, 897] },
+  { id: 'miniGolems', img: '/images/enemies/mini-golem.webp', size: [560, 672] },
+] as const
 
 export function Enemies() {
+  const { t } = useTexts()
   return (
     <section className="enemies" id="enemies" aria-labelledby="enemies-title">
       <CloudEdge color="var(--turquoise)" flip />
@@ -37,23 +21,23 @@ export function Enemies() {
           width="1520"
           height="846"
           loading="lazy"
-          alt="A red dragon and a column of golems advance on the floating castle under a purple storm"
+          alt={t.enemies.alt}
         />
         <Embers count={10} />
       </div>
       <div className="wrap">
         <div className="section-head">
-          <h2 id="enemies-title">The siege has begun</h2>
-          <p>Three kinds of trouble want your castle. None of them knock.</p>
+          <h2 id="enemies-title">{t.enemies.title}</h2>
+          <p>{t.enemies.text}</p>
         </div>
         <ul className="foes">
           {enemies.map((e) => (
-            <li key={e.name} className="foe">
+            <li key={e.id} className="foe">
               <div className="foe-art">
-                <img src={e.img} width={e.size[0]} height={e.size[1]} alt={e.alt} loading="lazy" />
+                <img src={e.img} width={e.size[0]} height={e.size[1]} alt={t.enemies[e.id].alt} loading="lazy" />
               </div>
-              <h3>{e.name}</h3>
-              <p>{e.text}</p>
+              <h3>{t.enemies[e.id].name}</h3>
+              <p>{t.enemies[e.id].text}</p>
             </li>
           ))}
         </ul>
