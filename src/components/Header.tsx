@@ -28,7 +28,7 @@ export function Header({ solid }: { solid: boolean }) {
     <header className={`header${solid || scrolled || open ? ' is-solid' : ''}`}>
       <div className="header-inner">
         <a className="header-name" href={home}>
-          <img src="/images/brand/icon-hero.webp" width="48" height="48" alt="" />
+          <img src="/images/brand/icon-slingshot.webp" width="56" height="56" alt="" />
           <span>Tiny Kingdom</span>
         </a>
         <button className="menu-button" type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
