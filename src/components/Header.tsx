@@ -3,7 +3,7 @@ import { site } from '../data/site'
 import { useTexts } from '../i18n'
 import { LanguageSelect } from './LanguageSelect'
 
-const links = ['about', 'elements', 'enemies', 'features', 'gallery', 'contact'] as const
+const links = ['about', 'story', 'elements', 'enemies', 'features', 'gallery', 'contact'] as const
 
 export function Header({ solid }: { solid: boolean }) {
   const { t, home } = useTexts()

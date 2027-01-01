@@ -16,6 +16,7 @@ export const pl: Texts = {
     close: 'Zamknij',
     language: 'Język',
     about: 'O grze',
+    story: 'Historia',
     elements: 'Żywioły',
     enemies: 'Wrogowie',
     features: 'Co w grze',
@@ -43,6 +44,48 @@ export const pl: Texts = {
       ['Wrogowie jak z baśni', 'W górze smoki, na ziemi golemy i minigolemy.'],
       ['Wciągająca rzeczywistość wirtualna', 'Albo zostaw pokój za sobą i graj między morzem a niebem.'],
     ],
+  },
+  story: {
+    part: 'Prolog',
+    title: 'Bohater piętnastu wysp',
+    label: 'Historia, strona po stronie',
+    previous: 'Wstecz',
+    next: 'Dalej',
+    begin: 'Chwyć za procę',
+    scenes: {
+      home: {
+        text: 'Nad turkusowym morzem unosiło się piętnaście wysp połączonych mostami. Na najmniejszej z nich mieszkał szczęśliwy chłopiec.',
+        alt: 'Chłopiec biegnie przez ukwieconą wioskę na latającej wyspie, a rodzice uśmiechają się do niego',
+      },
+      attack: {
+        text: 'Wtedy Smoczy król zagarnął koronę, która utrzymywała w zgodzie ogień, lód, elektryczność i ziemię. O świcie jego smoki spadły na wyspy.',
+        alt: 'Smok podpala wioskę, a rodzice tulą chłopca',
+      },
+      escape: {
+        text: 'Tego ranka chłopiec stracił wszystko: dom, wioskę i drogę powrotną.',
+        alt: 'Chłopiec biegnie z płaczem do łodzi, a za nim płonie wioska',
+      },
+      ruins: {
+        text: 'Zostały mu tylko czerwona chusta, gogle lotnika i łódź. Zaniosła go do ruin, o których wszyscy zapomnieli.',
+        alt: 'Chłopiec wychodzi na brzeg spokojnej wyspy z zarośniętymi kamiennymi łukami i olbrzymimi drzewami',
+      },
+      training: {
+        text: 'Ze starą drewnianą procą nauczył się miotać czterema żywiołami.',
+        alt: 'Chłopiec naciąga procę, otoczony ogniem, lodem, błyskawicami i ziemią, przed czterema tarczami',
+      },
+      perla: {
+        text: 'Nie był sam. Mała smoczyca uciekła od Smoczego króla, bo nie chciała nikogo krzywdzić. „Nazwę cię Perla”, powiedział.',
+        alt: 'Chłopiec klęczy w trawie i wyciąga rękę do Perli, małej różowej smoczycy z czerwoną obrożą',
+      },
+      horizon: {
+        text: 'Z urwiska zobaczyli, że królestwo wciąż płonie.',
+        alt: 'Perla i chłopiec patrzą z urwiska na płonące miasto na latającej wyspie',
+      },
+      flight: {
+        text: 'Uwolnij piętnaście wysp, dotrzyj na King’s Island i oddaj koronę na jej miejsce. Odtąd to twoja historia.',
+        alt: 'Chłopiec leci na Perli przez chmury w stronę płonącego królestwa, z procą w dłoni',
+      },
+    },
   },
   elements: {
     title: 'Cztery żywioły, jedna proca',

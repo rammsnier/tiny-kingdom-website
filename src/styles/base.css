@@ -236,7 +236,7 @@ main:focus {
 .header nav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.9vw, 28px);
+  gap: clamp(14px, 1.35vw, 22px);
 }
 .header nav a {
   padding-block: 8px;
@@ -268,7 +268,7 @@ main:focus {
   color: var(--navy);
   font-weight: 600;
 }
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .menu-button {
     display: block;
   }

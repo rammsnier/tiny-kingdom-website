@@ -17,6 +17,7 @@ export const pt: Texts = {
     close: 'Fechar',
     language: 'Idioma',
     about: 'O jogo',
+    story: 'História',
     elements: 'Elementos',
     enemies: 'Inimigos',
     features: 'Recursos',
@@ -44,6 +45,48 @@ export const pt: Texts = {
       ['Inimigos de fantasia', 'Dragões no ar, golems e minigolems no chão.'],
       ['Realidade virtual imersiva', 'Ou deixe o quarto para trás e jogue entre o mar e o céu.'],
     ],
+  },
+  story: {
+    part: 'Prólogo',
+    title: 'O herói das quinze ilhas',
+    label: 'A história, página por página',
+    previous: 'Voltar',
+    next: 'Próxima',
+    begin: 'Empunhe o estilingue',
+    scenes: {
+      home: {
+        text: 'Sobre um mar turquesa flutuavam quinze ilhas ligadas por pontes. Na menor delas, um menino era feliz.',
+        alt: 'Um menino corre por uma vila florida em uma ilha flutuante enquanto os pais sorriem para ele',
+      },
+      attack: {
+        text: 'Então o Rei Dragão tomou a coroa que mantinha em paz o fogo, o gelo, a eletricidade e a terra. Ao amanhecer, seus dragões caíram sobre as ilhas.',
+        alt: 'Um dragão incendeia a vila enquanto os pais abraçam o menino',
+      },
+      escape: {
+        text: 'Naquela manhã, o menino perdeu tudo: sua casa, sua vila e o caminho de volta.',
+        alt: 'O menino corre chorando em direção a um barco, com a vila em chamas atrás dele',
+      },
+      ruins: {
+        text: 'Só lhe restaram um lenço vermelho, óculos de aviador e um barco. Ele o levou a ruínas que todos tinham esquecido.',
+        alt: 'O menino desembarca em uma ilha tranquila com arcos de pedra cobertos de plantas e árvores gigantes',
+      },
+      training: {
+        text: 'Com um velho estilingue de madeira, aprendeu a lançar os quatro elementos.',
+        alt: 'O menino puxa o estilingue, cercado de fogo, gelo, raios e terra, diante de quatro alvos',
+      },
+      perla: {
+        text: 'Ele não estava sozinho. Uma pequena dragoa tinha fugido do Rei Dragão porque não queria machucar ninguém. “Vou te chamar de Perla”, disse ele.',
+        alt: 'O menino, de joelhos na grama, estende a mão para Perla, uma pequena dragoa rosa de coleira vermelha',
+      },
+      horizon: {
+        text: 'Do penhasco, viram que o reino ainda estava em chamas.',
+        alt: 'Perla e o menino olham de um penhasco para uma cidade em chamas em uma ilha flutuante',
+      },
+      flight: {
+        text: 'Liberte as quinze ilhas, chegue à King’s Island e devolva a coroa ao seu lugar. Daqui em diante, a história é sua.',
+        alt: 'O menino voa entre as nuvens montado em Perla rumo ao reino em chamas, com o estilingue na mão',
+      },
+    },
   },
   elements: {
     title: 'Quatro elementos, um estilingue',

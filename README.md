@@ -50,6 +50,10 @@ The site is in the languages of the game: English at `/`, and `/es`, `/de`, `/pt
 
 `title` and `alt` can be one text, or one for each language. A missing language shows the English one. `kind` is `artwork`, `gameplay`, `mixed-reality`, `virtual-reality` or `video`. Cloudflare Pages accepts files up to 25 MB, so longer videos belong on a video service.
 
+## The story
+
+Each scene is a picture in `public/images/story`, a name in [`src/data/story.ts`](src/data/story.ts) and a text in the five language files. `story.ts` says how to add one.
+
 ## Structure
 
 ```

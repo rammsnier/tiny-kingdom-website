@@ -1,5 +1,6 @@
 import type { ElementId } from '../data/elements'
 import type { GalleryKind } from '../data/gallery'
+import type { SceneId } from '../data/story'
 
 /** A paragraph, or a list. `**bold**`, `[[a marked gap]]` and `{value}` work inside. */
 export type PolicyBlock = string | string[]
@@ -24,6 +25,7 @@ export const en = {
     close: 'Close',
     language: 'Language',
     about: 'The game',
+    story: 'Story',
     elements: 'Elements',
     enemies: 'Enemies',
     features: 'Features',
@@ -51,6 +53,48 @@ export const en = {
       ['Fantasy enemies', 'Dragons above, golems and mini-golems below.'],
       ['Immersive VR gameplay', 'Or leave the room behind for an open sea and sky.'],
     ],
+  },
+  story: {
+    part: 'Prologue',
+    title: 'The hero of the fifteen islands',
+    label: 'The story, page by page',
+    previous: 'Back',
+    next: 'Next',
+    begin: 'Take up the slingshot',
+    scenes: {
+      home: {
+        text: 'Fifteen islands floated above a turquoise sea, joined by bridges. On the smallest of them, a boy was happy.',
+        alt: 'A boy runs through a flowering village on a floating island while his parents smile at him',
+      },
+      attack: {
+        text: 'Then the Dragon King seized the crown that kept fire, ice, electricity and earth at peace. At dawn his dragons fell upon the islands.',
+        alt: 'A dragon sets the village on fire while the boy’s parents hold him close',
+      },
+      escape: {
+        text: 'That morning the boy lost everything: his home, his village and the way back.',
+        alt: 'The boy runs in tears toward a small boat, with the burning village behind him',
+      },
+      ruins: {
+        text: 'All he had left was a red scarf, a pair of goggles and a boat. It carried him to ruins that everyone had forgotten.',
+        alt: 'The boy steps ashore on a quiet island with overgrown stone arches and giant trees',
+      },
+      training: {
+        text: 'With an old wooden slingshot, he learned to let the four elements fly.',
+        alt: 'The boy draws his slingshot, surrounded by fire, ice, lightning and earth, in front of four targets',
+      },
+      perla: {
+        text: 'He was not alone. A small dragon had fled from the Dragon King because she did not want to hurt anyone. “I’ll call you Perla,” he said.',
+        alt: 'The boy kneels in the grass and holds out his hand to Perla, a small pink dragon with a red collar',
+      },
+      horizon: {
+        text: 'From the cliff they saw that the kingdom was still burning.',
+        alt: 'Perla and the boy stand on a cliff and look at a burning town on a floating island',
+      },
+      flight: {
+        text: 'Free the fifteen islands, reach King’s Island and bring back the crown. From here on, the story is yours.',
+        alt: 'The boy rides through the clouds on Perla toward the burning kingdom, slingshot in hand',
+      },
+    } as Record<SceneId, { text: string; alt: string }>,
   },
   elements: {
     title: 'Four elements, one slingshot',

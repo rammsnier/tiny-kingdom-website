@@ -16,9 +16,10 @@ export const es: Texts = {
     close: 'Cerrar',
     language: 'Idioma',
     about: 'El juego',
+    story: 'Historia',
     elements: 'Elementos',
     enemies: 'Enemigos',
-    features: 'Características',
+    features: 'Funciones',
     gallery: 'Galería',
     contact: 'Contacto',
     soon: 'Próximamente',
@@ -43,6 +44,48 @@ export const es: Texts = {
       ['Enemigos de fantasía', 'Dragones por arriba, golems y minigolems por abajo.'],
       ['Realidad virtual inmersiva', 'O deja atrás la habitación y juega entre mar y cielo.'],
     ],
+  },
+  story: {
+    part: 'Prólogo',
+    title: 'El héroe de las quince islas',
+    label: 'La historia, página a página',
+    previous: 'Atrás',
+    next: 'Siguiente',
+    begin: 'Empuña el tirachinas',
+    scenes: {
+      home: {
+        text: 'Sobre un mar turquesa flotaban quince islas unidas por puentes. En la más pequeña, un niño era feliz.',
+        alt: 'Un niño corre por una aldea llena de flores en una isla flotante mientras sus padres le sonríen',
+      },
+      attack: {
+        text: 'Entonces el Rey Dragón se apoderó de la corona que mantenía en paz el fuego, el hielo, la electricidad y la tierra. Al amanecer, sus dragones cayeron sobre las islas.',
+        alt: 'Un dragón incendia la aldea mientras los padres del niño lo abrazan',
+      },
+      escape: {
+        text: 'Aquella mañana el niño lo perdió todo: su casa, su aldea y el camino de vuelta.',
+        alt: 'El niño corre llorando hacia una barca, con la aldea en llamas a su espalda',
+      },
+      ruins: {
+        text: 'Solo le quedaron un pañuelo rojo, unas gafas de aviador y una barca. Lo llevó hasta unas ruinas que todos habían olvidado.',
+        alt: 'El niño desembarca en una isla tranquila con arcos de piedra cubiertos de plantas y árboles gigantes',
+      },
+      training: {
+        text: 'Con un viejo tirachinas de madera aprendió a lanzar los cuatro elementos.',
+        alt: 'El niño tensa el tirachinas, rodeado de fuego, hielo, rayos y tierra, frente a cuatro dianas',
+      },
+      perla: {
+        text: 'No estaba solo. Una pequeña dragona había escapado del Rey Dragón porque no quería hacer daño a nadie. «Te llamaré Perla», dijo él.',
+        alt: 'El niño, de rodillas en la hierba, tiende la mano a Perla, una pequeña dragona rosa con collar rojo',
+      },
+      horizon: {
+        text: 'Desde el acantilado vieron que el reino seguía ardiendo.',
+        alt: 'Perla y el niño miran desde un acantilado una ciudad en llamas sobre una isla flotante',
+      },
+      flight: {
+        text: 'Libera las quince islas, llega hasta King’s Island y devuelve la corona a su lugar. A partir de aquí, la historia es tuya.',
+        alt: 'El niño vuela entre las nubes a lomos de Perla hacia el reino en llamas, con el tirachinas en la mano',
+      },
+    },
   },
   elements: {
     title: 'Cuatro elementos, un tirachinas',

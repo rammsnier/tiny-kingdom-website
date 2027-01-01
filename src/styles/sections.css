@@ -108,6 +108,93 @@
   }
 }
 
+.story {
+  position: relative;
+  padding-block: calc(var(--gap) + 3vw);
+  background: linear-gradient(#ffe6c4, #ffcfa6);
+  overflow: hidden;
+}
+.story h2 {
+  text-align: center;
+}
+.story h2 span {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: 0.55em;
+  color: #8a3b12;
+}
+/* The open page is in the middle; its neighbors peek in from both sides. */
+.story-strip {
+  --page: min(88vw, 1040px, 118svh);
+  display: flex;
+  gap: clamp(14px, 2vw, 30px);
+  margin: clamp(24px, 3vw, 40px) 0 0;
+  padding: 6px calc((100vw - var(--page)) / 2) 60px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  position: relative;
+}
+.story-strip::-webkit-scrollbar {
+  display: none;
+}
+.story-strip:focus-visible {
+  outline-offset: -6px;
+  box-shadow: none;
+}
+.story-page {
+  flex: 0 0 var(--page);
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(8px, 1vw, 14px);
+  border-radius: 24px;
+  background: #fffaf0;
+  box-shadow: 0 5px 0 #dcae7c, 0 20px 34px rgb(90 50 20 / 0.2);
+}
+.story-page img {
+  width: 100%;
+  border-radius: 14px;
+}
+.story-page p {
+  margin: auto;
+  padding: clamp(14px, 1.6vw, 22px) clamp(8px, 3vw, 48px) clamp(10px, 1.2vw, 16px);
+  max-width: 46em;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+.story-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 32px);
+  margin-top: -22px;
+  position: relative;
+}
+.story-controls span {
+  min-width: 3.2em;
+  text-align: center;
+  font: var(--display-weight) 1.3rem/1 var(--display);
+}
+.story-controls .button {
+  border: 0;
+  cursor: pointer;
+}
+.story-controls .button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  translate: none;
+}
+@media (max-width: 560px) {
+  .story-controls .button {
+    font-size: 1.05rem;
+    padding-inline: 1em;
+  }
+}
+
 .enemies {
   position: relative;
   padding-bottom: calc(var(--gap) + 7vw);

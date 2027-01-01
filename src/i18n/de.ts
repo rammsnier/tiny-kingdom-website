@@ -16,6 +16,7 @@ export const de: Texts = {
     close: 'Schließen',
     language: 'Sprache',
     about: 'Das Spiel',
+    story: 'Geschichte',
     elements: 'Elemente',
     enemies: 'Gegner',
     features: 'Features',
@@ -43,6 +44,48 @@ export const de: Texts = {
       ['Fantasy-Gegner', 'Drachen in der Luft, Golems und Mini-Golems am Boden.'],
       ['Immersive Virtual Reality', 'Oder lass das Zimmer hinter dir und spiele zwischen Meer und Himmel.'],
     ],
+  },
+  story: {
+    part: 'Prolog',
+    title: 'Der Held der fünfzehn Inseln',
+    label: 'Die Geschichte, Seite für Seite',
+    previous: 'Zurück',
+    next: 'Weiter',
+    begin: 'Greif zur Schleuder',
+    scenes: {
+      home: {
+        text: 'Über einem türkisfarbenen Meer schwebten fünfzehn Inseln, durch Brücken verbunden. Auf der kleinsten war ein Junge glücklich.',
+        alt: 'Ein Junge läuft durch ein blühendes Dorf auf einer schwebenden Insel, seine Eltern lächeln ihm zu',
+      },
+      attack: {
+        text: 'Dann riss der Drachenkönig die Krone an sich, die Feuer, Eis, Elektrizität und Erde in Frieden hielt. Im Morgengrauen fielen seine Drachen über die Inseln her.',
+        alt: 'Ein Drache setzt das Dorf in Brand, während die Eltern den Jungen festhalten',
+      },
+      escape: {
+        text: 'An diesem Morgen verlor der Junge alles: sein Haus, sein Dorf und den Weg zurück.',
+        alt: 'Der Junge läuft weinend zu einem kleinen Boot, hinter ihm brennt das Dorf',
+      },
+      ruins: {
+        text: 'Ihm blieben nur ein rotes Tuch, eine Fliegerbrille und ein Boot. Es trug ihn zu Ruinen, die alle vergessen hatten.',
+        alt: 'Der Junge geht auf einer stillen Insel mit überwucherten Steinbögen und riesigen Bäumen an Land',
+      },
+      training: {
+        text: 'Mit einer alten Holzschleuder lernte er, die vier Elemente fliegen zu lassen.',
+        alt: 'Der Junge spannt die Schleuder, umgeben von Feuer, Eis, Blitzen und Erde, vor vier Zielscheiben',
+      },
+      perla: {
+        text: 'Er war nicht allein. Ein kleines Drachenmädchen war vor dem Drachenkönig geflohen, weil es niemandem wehtun wollte. „Ich nenne dich Perla“, sagte er.',
+        alt: 'Der Junge kniet im Gras und streckt Perla, einem kleinen rosa Drachen mit rotem Halsband, die Hand hin',
+      },
+      horizon: {
+        text: 'Von der Klippe aus sahen sie, dass das Königreich noch immer brannte.',
+        alt: 'Perla und der Junge blicken von einer Klippe auf eine brennende Stadt auf einer schwebenden Insel',
+      },
+      flight: {
+        text: 'Befreie die fünfzehn Inseln, erreiche King’s Island und bring die Krone zurück. Ab hier ist es deine Geschichte.',
+        alt: 'Der Junge fliegt auf Perla durch die Wolken zum brennenden Königreich, die Schleuder in der Hand',
+      },
+    },
   },
   elements: {
     title: 'Vier Elemente, eine Schleuder',

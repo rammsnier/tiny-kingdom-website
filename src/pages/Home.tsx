@@ -8,6 +8,7 @@ import { Gallery } from '../sections/Gallery'
 import { Hero } from '../sections/Hero'
 import { Promo } from '../sections/Promo'
 import { Quest } from '../sections/Quest'
+import { Story } from '../sections/Story'
 
 export function Home() {
   return (
@@ -15,6 +16,7 @@ export function Home() {
       <Hero />
       <Promo />
       <About />
+      <Story />
       <Elements />
       <Enemies />
       <Features />
