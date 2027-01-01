@@ -228,7 +228,8 @@ main:focus {
   white-space: nowrap;
 }
 .header-name img {
-  border-radius: 10px;
+  border: 2px solid #fff;
+  border-radius: 13px;
 }
 .header:not(.is-solid) .header-name span {
   text-shadow: 0 2px 8px rgb(12 26 68 / 0.45);
