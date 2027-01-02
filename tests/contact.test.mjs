@@ -28,8 +28,8 @@ function brevo(answer) {
     return answer()
   }
 }
-async function post(data, { headers = {}, env = { BREVO_API_KEY: KEY } } = {}) {
-  const request = new Request('https://borabayvr.com/api/contact', {
+async function post(data, { headers = {}, env = { BREVO_API_KEY: KEY }, site = 'https://borabayvr.com' } = {}) {
+  const request = new Request(`${site}/api/contact`, {
     method: 'POST',
     headers: { Origin: 'https://borabayvr.com', 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7', ...headers },
     body: typeof data === 'string' ? data : JSON.stringify(data),
@@ -104,6 +104,55 @@ test('hides the reason of a failure', async () => {
   assert.equal((await post(good)).status, 502)
   brevo(() => { throw new DOMException('late', 'TimeoutError') })
   assert.equal((await post(good)).status, 504)
+})
+
+test('sends from each allowed address', async () => {
+  for (const site of ['https://borabayvr.com', 'https://www.borabayvr.com']) {
+    const r = await post(good, { site, headers: { Origin: site } })
+    assert.deepEqual([site, r.status, r.body], [site, 200, { ok: true }])
+  }
+  assert.equal(sent.length, 2)
+})
+
+test('turns away every other address, even when Origin matches it', async () => {
+  for (const site of [
+    'https://tiny-kingdom-website.pages.dev',
+    'https://contact-form-brevo.tiny-kingdom-website.pages.dev',
+    'http://borabayvr.com',
+    'https://borabayvr.com:8443',
+    'https://shop.borabayvr.com',
+    'https://borabayvr.com.evil.example',
+    'http://localhost:8788',
+  ]) {
+    const r = await post(good, { site, headers: { Origin: site } })
+    assert.deepEqual([site, r.status, r.body], [site, 403, { ok: false, error: 'forbidden' }])
+  }
+  assert.equal(sent.length, 0)
+})
+
+test('turns away an invented Origin on *.pages.dev', async () => {
+  const r = await post(good, { site: 'https://tiny-kingdom-website.pages.dev', headers: { Origin: 'https://borabayvr.com' } })
+  assert.equal(r.status, 403)
+  assert.equal(sent.length, 0)
+})
+
+test('turns away other origins on the real address', async () => {
+  for (const Origin of ['https://tiny-kingdom-website.pages.dev', 'https://evil.example', 'http://borabayvr.com', 'https://borabayvr.com.evil.example', 'null', '']) {
+    assert.deepEqual([Origin, (await post(good, { headers: { Origin } })).status], [Origin, 403])
+  }
+  assert.equal(sent.length, 0)
+})
+
+test('turns away a request without Origin', async () => {
+  const request = new Request('https://borabayvr.com/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(good),
+  })
+  assert.equal(request.headers.has('Origin'), false)
+  const response = await onRequestPost({ request, env: { BREVO_API_KEY: KEY } })
+  assert.equal(response.status, 403)
+  assert.equal(sent.length, 0)
 })
 
 test('accepts only POST', async () => {

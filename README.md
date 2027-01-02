@@ -82,7 +82,7 @@ React, Vite, TypeScript and plain CSS. The build writes the full text of every p
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Variable `VITE_SITE_URL` | Only with an own domain: the address, such as `https://example.com`, without a slash at the end |
-| Secret `BREVO_API_KEY` | Brevo API key for the contact form. Needed in Production, and in Preview to try it there |
+| Secret `BREVO_API_KEY` | Brevo API key for the contact form. Needed only in Production |
 | Variable `CONTACT_SENDER_EMAIL` | Optional sender of the form's mails. Empty: `contact@borabayvr.com` |
 
 `privacy-policy.html` is served at `/privacy-policy`.
@@ -93,8 +93,9 @@ The form in the contact section sends to `POST /api/contact`, which is [`functio
 
 - In Brevo, authenticate `borabayvr.com` under *Senders, domains, IPs* (DNS records in Cloudflare), or at least verify the sender.
 - In Brevo, under *Security > Authorized IPs*, blocking of unknown addresses for API keys must be off. Cloudflare has no fixed outgoing address.
-- Against spam: same-site check, hidden trap field, minimum time, link limit, and 5 messages in 10 minutes for each IP address. That last count is approximate and does not work on `*.pages.dev`. For a firm limit, add a rate limiting rule for `/api/contact` in Cloudflare > Security.
-- To try it locally, put `BREVO_API_KEY=...` in `.dev.vars` (ignored by Git), then `npm run build && npx wrangler pages dev dist`. `npm run dev` has no functions. It sends real mail.
+- It accepts messages only from `https://borabayvr.com` and `https://www.borabayvr.com` (`ALLOWED_ORIGINS`). Previews on `*.pages.dev` and local servers show the form, but sending answers 403.
+- Against spam: same-site check, hidden trap field, minimum time, link limit, and 5 messages in 10 minutes for each IP address. That last count is approximate. A rate limiting rule in Cloudflare > Security stops bursts.
+- `npm test` checks the function without sending mail. `npm run dev` has no functions.
 - Failures are in the function's log in Cloudflare, as lines that start with `contact:`.
 
 ## Images
