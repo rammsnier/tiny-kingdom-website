@@ -7,7 +7,7 @@ const fieldNames: Field[] = ['name', 'email', 'message']
 
 /** Sends to functions/api/contact.js, which checks everything again. */
 export function ContactForm() {
-  const { t, lang, privacy } = useTexts()
+  const { t, privacy } = useTexts()
   const f = t.contact.form
   const form = useRef<HTMLFormElement>(null)
   const openedAt = useRef(0)
@@ -43,7 +43,7 @@ export function ContactForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, lang, elapsed: Math.round(performance.now() - openedAt.current) }),
+        body: JSON.stringify({ ...values, elapsed: Math.round(performance.now() - openedAt.current) }),
       })
       const answer = (await response.json()) as { ok: boolean; fields?: FieldErrors }
       if (response.ok && answer.ok) {

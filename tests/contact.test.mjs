@@ -3,7 +3,7 @@ import { afterEach, beforeEach, test } from 'node:test'
 import { onRequest, onRequestPost } from '../functions/api/contact.js'
 
 const KEY = 'test-key-not-real'
-const good = { name: 'Ana', email: 'ana@example.com', message: 'Hola, me gusta mucho el juego.', lang: 'es', trap: '', elapsed: 9000 }
+const good = { name: 'Ana', email: 'ana@example.com', message: 'Hola, me gusta mucho el juego.', trap: '', elapsed: 9000 }
 const realFetch = globalThis.fetch
 const realError = console.error
 let sent, logs, store
@@ -68,9 +68,22 @@ test('names each wrong field', async () => {
   assert.equal(sent.length, 0)
 })
 
-test('keeps line breaks out of the subject', async () => {
+test('keeps line breaks out of the reply name', async () => {
   await post({ ...good, name: 'Ana\r\nBcc: x@example.com' })
-  assert.equal(sent[0].body.subject, 'Website message from Ana Bcc: x@example.com')
+  assert.equal(sent[0].body.replyTo.name, 'Ana Bcc: x@example.com')
+})
+
+test('uses a subject without visitor data', async () => {
+  await post(good)
+  await post({ ...good, name: 'Otra persona' })
+  assert.deepEqual(sent.map((s) => s.body.subject), ['New contact message - BoraVR', 'New contact message - BoraVR'])
+})
+
+test('sends only the name, email and message, and logs nothing', async () => {
+  await post({ ...good, lang: 'es', extra: 'no' })
+  assert.equal(sent[0].body.textContent, `Name: ${good.name}\nEmail: ${good.email}\n\n${good.message}\n`)
+  assert.deepEqual(Object.keys(sent[0].body).sort(), ['replyTo', 'sender', 'subject', 'tags', 'textContent', 'to'])
+  assert.deepEqual(logs, [])
 })
 
 test('turns away bots and other sites', async () => {
