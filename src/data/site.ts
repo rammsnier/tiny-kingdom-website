@@ -13,7 +13,7 @@ export const site = {
   followUrl: '',
 
   /** Contact for players. */
-  email: '',
+  email: 'contact@borabayvr.com',
   discordUrl: '',
   social: [
     { name: 'YouTube', url: '' },
