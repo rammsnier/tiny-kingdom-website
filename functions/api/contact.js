@@ -11,6 +11,8 @@ const BREVO_URL = 'https://api.brevo.com/v3/smtp/email'
 const RECIPIENT = 'contact@borabayvr.com'
 const DEFAULT_SENDER = 'contact@borabayvr.com'
 const SENDER_NAME = 'BoraBayVR website'
+/** The only addresses of the site that may send. Previews on *.pages.dev and local servers may not. */
+const ALLOWED_ORIGINS = new Set(['https://borabayvr.com', 'https://www.borabayvr.com'])
 
 const MAX_BODY_BYTES = 32 * 1024
 const LIMITS = { name: 100, email: 254, message: { min: 10, max: 5000 } }
@@ -74,7 +76,9 @@ async function secondsToWait(request) {
 
 export async function onRequestPost({ request, env }) {
   // Browsers always send Origin with a POST, so this turns away forms on other sites and simple bots.
-  if (request.headers.get('Origin') !== new URL(request.url).origin) return fail(403, 'forbidden')
+  // A script can invent its Origin, so the address that was called has to be an allowed one too.
+  const { origin } = new URL(request.url)
+  if (!ALLOWED_ORIGINS.has(origin) || request.headers.get('Origin') !== origin) return fail(403, 'forbidden')
   if (!/^application\/json\b/i.test(request.headers.get('Content-Type') ?? '')) return fail(415, 'unsupported_type')
   if (Number(request.headers.get('Content-Length')) > MAX_BODY_BYTES) return fail(413, 'too_large')
 
