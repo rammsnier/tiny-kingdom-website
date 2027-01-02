@@ -210,6 +210,24 @@ export const de: Texts = {
     discord: { name: 'Discord', text: 'Sprich mit uns und anderen Spielern.', missing: 'Server folgt', link: 'Dem Server beitreten' },
     social: { name: 'Soziale Medien', text: 'Neuigkeiten und kurze Clips.', missing: 'Kanäle folgen' },
     store: { name: 'Meta Horizon Store', text: 'Hier wird es das Spiel geben.', missing: 'Seite folgt', link: 'Store-Seite öffnen' },
+    form: {
+      title: 'Schreib uns',
+      name: 'Dein Name',
+      email: 'Deine E-Mail-Adresse',
+      message: 'Deine Nachricht',
+      send: 'Nachricht senden',
+      sending: 'Wird gesendet…',
+      sent: 'Deine Nachricht ist unterwegs. Danke!',
+      note: 'Wir verwenden deine Angaben nur, um dir zu antworten.',
+      errors: {
+        name: 'Gib deinen Namen ein.',
+        email: 'Gib eine E-Mail-Adresse wie name@beispiel.de ein.',
+        message: 'Schreib zwischen 10 und 5000 Zeichen.',
+        links: 'Verwende höchstens 3 Links.',
+        tooMany: 'Du hast mehrere Nachrichten gesendet. Versuch es in ein paar Minuten noch einmal.',
+        failed: 'Die Nachricht wurde nicht gesendet. Versuch es gleich noch einmal.',
+      },
+    },
   },
   footer: {
     label: 'Fußzeile',
@@ -254,7 +272,7 @@ export const de: Texts = {
             '**Bewegung von Headset und Controllern.** Wird beim Spielen genutzt, um die Welt und deine Hände an der richtigen Stelle zu zeigen.',
             '**Geräte- und Nutzungsinformationen.** [[noch zu bestätigen: ob die endgültige Version oder ihre Bestandteile Absturzberichte, Analysedaten oder Kontokennungen senden]]',
           ],
-          '**Diese Website** hat keine Konten, Formulare, Werbung oder Analyse-Skripte und setzt keine eigenen Cookies. Wenn du eine Sprache wählst, wird diese Auswahl in deinem Browser gespeichert und nicht an uns gesendet. Unser Hosting-Anbieter kann technische Daten wie deine IP-Adresse verarbeiten, um die Website auszuliefern und zu schützen. Wenn du uns schreibst, erhalten wir deine Adresse und den Inhalt deiner Nachricht.',
+          '**Diese Website** hat keine Konten, Werbung oder Analyse-Skripte und setzt keine eigenen Cookies. Wenn du eine Sprache wählst, wird diese Auswahl in deinem Browser gespeichert und nicht an uns gesendet. Unser Hosting-Anbieter kann technische Daten wie deine IP-Adresse verarbeiten, um die Website auszuliefern und zu schützen. Wenn du uns über das Kontaktformular oder per E-Mail schreibst, erhalten wir deinen Namen, deine E-Mail-Adresse und den Inhalt deiner Nachricht.',
         ],
       },
       {
@@ -276,6 +294,7 @@ export const de: Texts = {
           [
             '**Meta Platforms.** Das Headset, seine Systemsoftware und der Meta Horizon Store gehören Meta. Meta kann Daten nach seiner eigenen Datenschutzrichtlinie erheben.',
             '**Cloudflare.** Hostet diese Website.',
+            '**Brevo.** Stellt uns die Nachrichten aus dem Kontaktformular dieser Website zu.',
             '**Spiel-Engine und Entwicklungskits.** Das Spiel wird mit Unity und den Entwicklungskits von Meta erstellt. [[noch zu bestätigen: welche Daten sie in der endgültigen Version verarbeiten, falls überhaupt]]',
           ],
         ],

@@ -210,6 +210,24 @@ export const pl: Texts = {
     discord: { name: 'Discord', text: 'Porozmawiaj z nami i innymi graczami.', missing: 'Serwer podamy wkrótce', link: 'Dołącz do serwera' },
     social: { name: 'Media społecznościowe', text: 'Nowości i krótkie filmy.', missing: 'Kanały podamy wkrótce' },
     store: { name: 'Meta Horizon Store', text: 'Tu będzie można znaleźć grę.', missing: 'Stronę podamy wkrótce', link: 'Otwórz stronę w sklepie' },
+    form: {
+      title: 'Napisz do nas',
+      name: 'Twoje imię',
+      email: 'Twój e-mail',
+      message: 'Twoja wiadomość',
+      send: 'Wyślij wiadomość',
+      sending: 'Wysyłanie…',
+      sent: 'Twoja wiadomość jest w drodze. Dziękujemy!',
+      note: 'Użyjemy twoich danych tylko po to, by ci odpowiedzieć.',
+      errors: {
+        name: 'Wpisz swoje imię.',
+        email: 'Wpisz adres e-mail, na przykład imie@example.com.',
+        message: 'Wpisz od 10 do 5000 znaków.',
+        links: 'Użyj najwyżej 3 linków.',
+        tooMany: 'Wysłano już kilka wiadomości. Spróbuj ponownie za kilka minut.',
+        failed: 'Wiadomość nie została wysłana. Spróbuj ponownie za chwilę.',
+      },
+    },
   },
   footer: {
     label: 'Stopka',
@@ -254,7 +272,7 @@ export const pl: Texts = {
             '**Ruch gogli i kontrolerów.** Używany podczas gry, aby pokazać świat i twoje dłonie we właściwym miejscu.',
             '**Informacje o urządzeniu i użytkowaniu.** [[do potwierdzenia: czy ostateczna wersja lub jej składniki wysyłają raporty o awariach, dane analityczne lub identyfikatory konta]]',
           ],
-          '**Ta strona internetowa** nie ma kont, formularzy, reklam ani skryptów analitycznych i nie zapisuje własnych plików cookie. Jeśli wybierzesz język, wybór zostanie zapisany w twojej przeglądarce i nie jest do nas wysyłany. Nasz dostawca hostingu może przetwarzać dane techniczne, takie jak adres IP, aby wyświetlać stronę i dbać o jej bezpieczeństwo. Jeśli do nas napiszesz, otrzymamy twój adres i treść wiadomości.',
+          '**Ta strona internetowa** nie ma kont, reklam ani skryptów analitycznych i nie zapisuje własnych plików cookie. Jeśli wybierzesz język, wybór zostanie zapisany w twojej przeglądarce i nie jest do nas wysyłany. Nasz dostawca hostingu może przetwarzać dane techniczne, takie jak adres IP, aby wyświetlać stronę i dbać o jej bezpieczeństwo. Jeśli napiszesz do nas przez formularz kontaktowy lub e-mailem, otrzymamy twoje imię, adres e-mail i treść wiadomości.',
         ],
       },
       {
@@ -276,6 +294,7 @@ export const pl: Texts = {
           [
             '**Meta Platforms.** Gogle, ich oprogramowanie systemowe i Meta Horizon Store należą do firmy Meta, która może zbierać dane zgodnie z własną polityką prywatności.',
             '**Cloudflare.** Udostępnia hosting tej strony.',
+            '**Brevo.** Dostarcza nam wiadomości z formularza kontaktowego tej strony.',
             '**Silnik gry i zestawy deweloperskie.** Gra powstaje w Unity z użyciem zestawów deweloperskich Meta. [[do potwierdzenia: jakie dane, jeśli w ogóle, przetwarzają w ostatecznej wersji]]',
           ],
         ],

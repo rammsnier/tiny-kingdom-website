@@ -14,6 +14,7 @@ npm run dev          # development server
 npm run build        # checks types, builds and writes the finished pages to dist/
 npm run preview      # shows the finished build
 npm run check:links  # after a build: checks internal links, images and videos
+npm test             # checks the contact form's function
 ```
 
 ## What to fill in
@@ -58,6 +59,7 @@ Each scene is a picture in `public/images/story`, a name in [`src/data/story.ts`
 
 ```
 index.html, privacy-policy.html, 404.html   One file for each page, with its title and description
+functions/                                  Cloudflare Pages Functions: the contact form
 public/                                     Images, videos, icons, response headers
 scripts/                                    Prerendering and the link check
 src/
@@ -80,8 +82,20 @@ React, Vite, TypeScript and plain CSS. The build writes the full text of every p
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Variable `VITE_SITE_URL` | Only with an own domain: the address, such as `https://example.com`, without a slash at the end |
+| Secret `BREVO_API_KEY` | Brevo API key for the contact form. Needed in Production, and in Preview to try it there |
+| Variable `CONTACT_SENDER_EMAIL` | Optional sender of the form's mails. Empty: `contact@borabayvr.com` |
 
-No Workers or Functions are needed. `privacy-policy.html` is served at `/privacy-policy`.
+`privacy-policy.html` is served at `/privacy-policy`.
+
+## Contact form
+
+The form in the contact section sends to `POST /api/contact`, which is [`functions/api/contact.js`](functions/api/contact.js). It sends the message to `contact@borabayvr.com` with [Brevo](https://developers.brevo.com/reference/send-transac-email); "Reply" answers the visitor.
+
+- In Brevo, authenticate `borabayvr.com` under *Senders, domains, IPs* (DNS records in Cloudflare), or at least verify the sender.
+- In Brevo, under *Security > Authorized IPs*, blocking of unknown addresses for API keys must be off. Cloudflare has no fixed outgoing address.
+- Against spam: same-site check, hidden trap field, minimum time, link limit, and 5 messages in 10 minutes for each IP address. That last count is approximate and does not work on `*.pages.dev`. For a firm limit, add a rate limiting rule for `/api/contact` in Cloudflare > Security.
+- To try it locally, put `BREVO_API_KEY=...` in `.dev.vars` (ignored by Git), then `npm run build && npx wrangler pages dev dist`. `npm run dev` has no functions. It sends real mail.
+- Failures are in the function's log in Cloudflare, as lines that start with `contact:`.
 
 ## Images
 
