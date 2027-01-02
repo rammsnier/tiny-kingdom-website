@@ -210,6 +210,24 @@ export const es: Texts = {
     discord: { name: 'Discord', text: 'Habla con nosotros y con otros jugadores.', missing: 'Servidor por anunciar', link: 'Unirse al servidor' },
     social: { name: 'Redes sociales', text: 'Noticias y clips cortos.', missing: 'Canales por anunciar' },
     store: { name: 'Meta Horizon Store', text: 'Donde estará el juego.', missing: 'Página por anunciar', link: 'Abrir la página de la tienda' },
+    form: {
+      title: 'Escríbenos',
+      name: 'Tu nombre',
+      email: 'Tu correo',
+      message: 'Tu mensaje',
+      send: 'Enviar mensaje',
+      sending: 'Enviando…',
+      sent: 'Tu mensaje está en camino. ¡Gracias!',
+      note: 'Usamos tus datos solo para responderte.',
+      errors: {
+        name: 'Escribe tu nombre.',
+        email: 'Escribe un correo como nombre@ejemplo.com.',
+        message: 'Escribe entre 10 y 5000 caracteres.',
+        links: 'Usa 3 enlaces como máximo.',
+        tooMany: 'Has enviado varios mensajes. Inténtalo de nuevo en unos minutos.',
+        failed: 'El mensaje no se ha enviado. Inténtalo de nuevo en un momento.',
+      },
+    },
   },
   footer: {
     label: 'Pie de página',
@@ -254,7 +272,7 @@ export const es: Texts = {
             '**Movimiento del visor y los mandos.** Se usa mientras juegas para mostrar el mundo y tus manos en el lugar correcto.',
             '**Información del dispositivo y de uso.** [[por confirmar: si la versión final o sus componentes envían informes de fallos, analíticas o identificadores de cuenta]]',
           ],
-          '**Este sitio web** no tiene cuentas, formularios, publicidad ni scripts de analítica, y no instala cookies propias. Si eliges un idioma, esa elección se guarda en tu navegador y no se nos envía. Nuestro proveedor de alojamiento puede tratar datos técnicos, como tu dirección IP, para mostrar el sitio y mantenerlo seguro. Si nos escribes, recibimos tu dirección y lo que nos cuentes.',
+          '**Este sitio web** no tiene cuentas, publicidad ni scripts de analítica, y no instala cookies propias. Si eliges un idioma, esa elección se guarda en tu navegador y no se nos envía. Nuestro proveedor de alojamiento puede tratar datos técnicos, como tu dirección IP, para mostrar el sitio y mantenerlo seguro. Si nos escribes, con el formulario de contacto o por correo, recibimos tu nombre, tu dirección de correo y lo que nos cuentes.',
         ],
       },
       {
@@ -276,6 +294,7 @@ export const es: Texts = {
           [
             '**Meta Platforms.** El visor, su software de sistema y Meta Horizon Store pertenecen a Meta, que puede recopilar datos según su propia política de privacidad.',
             '**Cloudflare.** Aloja este sitio web.',
+            '**Brevo.** Nos entrega los mensajes del formulario de contacto de este sitio web.',
             '**Motor del juego y kits de desarrollo.** El juego está hecho con Unity y los kits de desarrollo de Meta. [[por confirmar: qué datos tratan en la versión final, si tratan alguno]]',
           ],
         ],

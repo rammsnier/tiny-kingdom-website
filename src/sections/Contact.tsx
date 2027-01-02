@@ -1,3 +1,4 @@
+import { ContactForm } from '../components/ContactForm'
 import { site } from '../data/site'
 import { useTexts } from '../i18n'
 
@@ -38,6 +39,7 @@ export function Contact() {
             </div>
           ))}
         </dl>
+        <ContactForm />
       </div>
     </section>
   )
