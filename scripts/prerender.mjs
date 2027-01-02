@@ -5,8 +5,8 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { loadEnv } from 'vite'
 
-// Set VITE_SITE_URL when the site gets its own domain.
-const url = (loadEnv('production', process.cwd(), '').VITE_SITE_URL || 'https://tiny-kingdom-website.pages.dev').replace(/\/$/, '')
+// The official address. VITE_SITE_URL replaces it, for example after a change of domain.
+const url = (loadEnv('production', process.cwd(), '').VITE_SITE_URL || 'https://borabayvr.com').replace(/\/$/, '')
 const { render, head, langs, pathOf } = await import(pathToFileURL(resolve('.prerender/prerender.js')).href)
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 
