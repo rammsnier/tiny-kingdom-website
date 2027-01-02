@@ -11,6 +11,8 @@ const BREVO_URL = 'https://api.brevo.com/v3/smtp/email'
 const RECIPIENT = 'contact@borabayvr.com'
 const DEFAULT_SENDER = 'contact@borabayvr.com'
 const SENDER_NAME = 'BoraBayVR website'
+/** The same for every message: Brevo keeps subjects in its log, so they hold nothing about the visitor. */
+const SUBJECT = 'New contact message - BoraVR'
 /** The only addresses of the site that may send. Previews on *.pages.dev and local servers may not. */
 const ALLOWED_ORIGINS = new Set(['https://borabayvr.com', 'https://www.borabayvr.com'])
 
@@ -107,7 +109,6 @@ export async function onRequestPost({ request, env }) {
   const wait = await secondsToWait(request)
   if (wait) return fail(429, 'too_many', {}, { 'Retry-After': String(wait) })
 
-  const lang = /^[a-z]{2}$/.test(data.lang) ? data.lang : '-'
   let response
   try {
     response = await fetch(BREVO_URL, {
@@ -117,9 +118,9 @@ export async function onRequestPost({ request, env }) {
         sender: { name: SENDER_NAME, email: env.CONTACT_SENDER_EMAIL || DEFAULT_SENDER },
         to: [{ email: RECIPIENT }],
         replyTo: { email, name },
-        subject: `Website message from ${name}`,
+        subject: SUBJECT,
         // Plain text only: nothing that a visitor writes can become HTML.
-        textContent: `Name: ${name}\nEmail: ${email}\nLanguage: ${lang}\n\n${message}\n`,
+        textContent: `Name: ${name}\nEmail: ${email}\n\n${message}\n`,
         tags: ['contact-form'],
       }),
       signal: AbortSignal.timeout(BREVO_TIMEOUT_MS),
