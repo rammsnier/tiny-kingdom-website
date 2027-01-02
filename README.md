@@ -81,7 +81,7 @@ React, Vite, TypeScript and plain CSS. The build writes the full text of every p
 | Framework preset | None |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Variable `VITE_SITE_URL` | Only with an own domain: the address, such as `https://example.com`, without a slash at the end |
+| Variable `VITE_SITE_URL` | `https://borabayvr.com`, without a slash at the end. Also the value when it is empty |
 | Secret `BREVO_API_KEY` | Brevo API key for the contact form. Needed only in Production |
 | Variable `CONTACT_SENDER_EMAIL` | Optional sender of the form's mails. Empty: `contact@borabayvr.com` |
 
